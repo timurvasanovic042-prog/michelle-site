@@ -1,0 +1,1500 @@
+<!DOCTYPE html>
+<html lang="uk" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Меню • MICHELLE coffee &amp; bakery &amp; food — Малин</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root,
+    [data-theme="dark"] {
+      --bg-main: #17120F;
+      --bg-section: #1E1713;
+      --bg-card: #261D18;
+      --bg-soft: #2F241E;
+      --bg-footer: #120E0B;
+      --bg-header: rgba(23, 18, 15, 0.94);
+      --slot-bg: linear-gradient(135deg, #2A201A 0%, #1D1511 100%);
+      --slot-code-bg: rgba(23, 18, 15, 0.85);
+      --pizza-bg: radial-gradient(circle at 85% 15%, rgba(198, 142, 94, 0.18), transparent 45%), linear-gradient(135deg, #2B1E17 0%, #1E1510 100%);
+      --price-bg: #17120F;
+      --text-main: #EFE5D8;
+      --text-muted: #B8A796;
+      --text-dim: #8A7969;
+      --olive: #6D7A58;
+      --olive-hover: #5B6649;
+      --olive-text: #F6F2EA;
+      --pill-bg: rgba(109, 122, 88, 0.16);
+      --pill-text: #B8C79D;
+      --pill-border: rgba(109, 122, 88, 0.35);
+      --pizza-accent: #E09152;
+      --accent: #C68E5E;
+      --border: rgba(214, 184, 152, 0.16);
+      --border-strong: rgba(214, 184, 152, 0.32);
+      --modal-backdrop: rgba(8, 6, 5, 0.8);
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      --shadow-hover: 0 18px 40px rgba(0, 0, 0, 0.48);
+    }
+
+    [data-theme="light"] {
+      --bg-main: #FAF8F5;
+      --bg-section: #F1ECE4;
+      --bg-card: #FFFFFF;
+      --bg-soft: #F1ECE4;
+      --bg-footer: #EAE2D6;
+      --bg-header: rgba(250, 248, 245, 0.94);
+      --slot-bg: linear-gradient(135deg, #EDE5D8 0%, #DFD5C5 100%);
+      --slot-code-bg: rgba(255, 255, 255, 0.85);
+      --pizza-bg: radial-gradient(circle at 85% 15%, rgba(196, 92, 48, 0.12), transparent 45%), linear-gradient(135deg, #FFF7EE 0%, #F5ECE0 100%);
+      --price-bg: #FAF5F0;
+      --text-main: #2C221E;
+      --text-muted: #6E5D54;
+      --text-dim: #96867D;
+      --olive: #6B7755;
+      --olive-hover: #566143;
+      --olive-text: #FFFFFF;
+      --pill-bg: rgba(107, 119, 85, 0.12);
+      --pill-text: #6B7755;
+      --pill-border: rgba(107, 119, 85, 0.25);
+      --pizza-accent: #B84A27;
+      --accent: #8C5E45;
+      --border: #E5DDD1;
+      --border-strong: #D5C9B8;
+      --modal-backdrop: rgba(44, 34, 30, 0.55);
+      --shadow: 0 10px 28px rgba(44, 34, 30, 0.07);
+      --shadow-hover: 0 16px 36px rgba(44, 34, 30, 0.13);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    .page-curtain {
+      position: fixed;
+      inset: 0;
+      background: var(--bg-main);
+      z-index: 9999;
+      pointer-events: none;
+      opacity: 1;
+      transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .page-curtain.hidden { opacity: 0; }
+
+    h1, h2, h3, .serif {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    @keyframes slideFromLeft {
+      from { opacity: 0; transform: translate3d(-24px, 0, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+
+    @keyframes slideFromRight {
+      from { opacity: 0; transform: translate3d(24px, 0, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+
+    @keyframes slideFromBottom {
+      from { opacity: 0; transform: translate3d(0, 18px, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+
+    @keyframes slideFromTop {
+      from { opacity: 0; transform: translate3d(0, -16px, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+
+    @keyframes modalAppear {
+      from { opacity: 0; transform: translate3d(0, 16px, 0) scale(0.96); }
+      to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+
+    .header-enter { animation: slideFromTop 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .top-bar-enter { animation: slideFromLeft 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.06s both; }
+    .title-enter { animation: slideFromBottom 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both; }
+    .controls-enter { animation: slideFromRight 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both; }
+
+    .anim-left {
+      animation: slideFromLeft 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+      will-change: transform, opacity;
+    }
+
+    .anim-right {
+      animation: slideFromRight 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+      will-change: transform, opacity;
+    }
+
+    .anim-up {
+      animation: slideFromBottom 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+      will-change: transform, opacity;
+    }
+
+    .grid-stage {
+      transition: opacity 0.16s ease, transform 0.16s ease;
+    }
+
+    .grid-stage.is-fading {
+      opacity: 0;
+      transform: translate3d(0, 6px, 0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .page-curtain { display: none; }
+    }
+
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg-header);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 0;
+      transition: background-color 0.3s ease, border-color 0.3s ease;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+      flex-shrink: 0;
+      transition: transform 0.25s ease;
+    }
+
+    .brand:hover { transform: translateY(-1px); }
+
+    .brand-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      color: var(--text-main);
+    }
+
+    .brand-sub {
+      font-size: 0.56rem;
+      letter-spacing: 0.2em;
+      color: var(--accent);
+      margin-top: 3px;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .nav {
+      display: flex;
+      list-style: none;
+      gap: 28px;
+    }
+
+    .nav a {
+      position: relative;
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      font-weight: 500;
+      padding: 4px 0;
+      transition: color 0.25s ease;
+    }
+
+    .nav a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background: var(--accent);
+      transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .nav a:hover,
+    .nav a.active { color: var(--accent); }
+    .nav a:hover::after,
+    .nav a.active::after { width: 100%; }
+
+    .header-btns {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, color 0.25s ease;
+      font-family: inherit;
+    }
+
+    .btn:active { transform: scale(0.97); }
+
+    .btn-olive {
+      background: var(--olive);
+      color: var(--olive-text);
+    }
+
+    .btn-olive:hover {
+      background: var(--olive-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(109, 122, 88, 0.28);
+    }
+
+    .btn-dark {
+      background: var(--bg-card);
+      color: var(--text-main);
+      border-color: var(--border-strong);
+    }
+
+    .btn-dark:hover {
+      background: var(--bg-soft);
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .theme-btn {
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border-strong);
+      min-height: 40px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: inherit;
+      transition: transform 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .theme-btn:hover {
+      background: var(--bg-soft);
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .burger {
+      display: none;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      color: var(--text-main);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .menu-page {
+      padding: 48px 0 72px;
+      min-height: 75vh;
+    }
+
+    .page-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 740px;
+      margin: 0 auto 34px;
+    }
+
+    .section-eyebrow {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-size: clamp(2.1rem, 4vw, 3.2rem);
+      color: var(--text-main);
+      margin-bottom: 10px;
+      line-height: 1.15;
+    }
+
+    .section-desc {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+    }
+
+    .kitchen-banner {
+      margin-top: 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 12px 18px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      box-shadow: var(--shadow);
+    }
+
+    .kitchen-banner strong { color: var(--text-main); }
+
+    .menu-controls {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .search-box {
+      width: 100%;
+      max-width: 440px;
+    }
+
+    .search-box input {
+      width: 100%;
+      min-height: 44px;
+      padding: 11px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .search-box input::placeholder { color: var(--text-dim); }
+
+    .search-box input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(198, 142, 94, 0.15);
+    }
+
+    .cat-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .cat-btn {
+      background: var(--bg-card);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      min-height: 40px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease;
+      font-family: inherit;
+      white-space: nowrap;
+    }
+
+    .cat-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text-main);
+      transform: translateY(-2px);
+    }
+
+    .cat-btn.active {
+      background: var(--olive);
+      color: var(--olive-text);
+      border-color: var(--olive);
+    }
+
+    .cat-btn[data-cat="pizza"].active {
+      background: var(--pizza-accent);
+      border-color: var(--pizza-accent);
+      color: #FFFFFF;
+    }
+
+    .emily-pizza-banner {
+      background: var(--pizza-bg);
+      border: 1.5px solid var(--pizza-accent);
+      border-radius: 20px;
+      padding: 18px 22px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .pizza-hero-photo {
+      width: 132px;
+      height: 132px;
+      flex-shrink: 0;
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--slot-bg);
+      border: 1px dashed var(--pizza-accent);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8px;
+    }
+
+    .pizza-hero-photo.has-photo {
+      border: none;
+      padding: 0;
+      background: transparent;
+    }
+
+    .pizza-hero-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 14px;
+      display: none;
+    }
+
+    .pizza-hero-photo.has-photo img { display: block; }
+    .pizza-hero-photo.has-photo .slot-placeholder { display: none; }
+
+    .pizza-hero-photo .slot-placeholder {
+      font-size: 0.7rem;
+      line-height: 1.25;
+      color: var(--text-muted);
+    }
+
+    .pizza-hero-photo .slot-placeholder strong {
+      display: block;
+      color: var(--text-main);
+      margin-bottom: 2px;
+    }
+
+    .slot-code {
+      display: inline-block;
+      margin-top: 4px;
+      background: var(--slot-code-bg);
+      border: 1px solid var(--border);
+      padding: 2px 5px;
+      border-radius: 6px;
+      font-family: monospace;
+      font-size: 0.62rem;
+      color: var(--accent);
+      word-break: break-all;
+    }
+
+    .emily-banner-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .emily-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(224, 145, 82, 0.16);
+      color: var(--pizza-accent);
+      border: 1px solid var(--pizza-accent);
+      padding: 3px 11px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .emily-title {
+      font-size: clamp(1.65rem, 3vw, 2.2rem);
+      color: var(--text-main);
+      line-height: 1.12;
+      margin-bottom: 4px;
+    }
+
+    .emily-title span {
+      color: var(--pizza-accent);
+      font-style: italic;
+    }
+
+    .emily-desc {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      margin-bottom: 12px;
+      line-height: 1.45;
+    }
+
+    .pizza-order-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pizza-order-bar .btn {
+      min-height: 36px;
+      padding: 6px 15px;
+      font-size: 0.84rem;
+    }
+
+    .free-delivery-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--pill-bg);
+      color: var(--pill-text);
+      border: 1px solid var(--pill-border);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .pizza-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .pizza-item-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: var(--shadow);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .pizza-item-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--pizza-accent);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .photo-slot {
+      position: relative;
+      width: 100%;
+      height: 340px;
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--slot-bg);
+      border: 1px dashed var(--border-strong);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 16px;
+    }
+
+    .photo-slot.has-photo {
+      border-style: solid;
+      border-color: var(--border);
+      padding: 0;
+    }
+
+    .photo-slot img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 2;
+      display: none;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .photo-slot.has-photo img { display: block; }
+    .photo-slot:hover img { transform: scale(1.04); }
+
+    .slot-placeholder {
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      z-index: 1;
+    }
+
+    .photo-slot.has-photo .slot-placeholder { display: none; }
+
+    .slot-placeholder strong {
+      display: block;
+      color: var(--text-main);
+      margin-bottom: 4px;
+      font-size: 0.92rem;
+    }
+
+    .pizza-card-body {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .pizza-card-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.15;
+    }
+
+    .pizza-card-desc {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .pizza-card-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .pizza-bottom-price {
+      font-size: 1.22rem;
+      font-weight: 700;
+      color: var(--pizza-accent);
+      background: var(--price-bg);
+      padding: 7px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      white-space: nowrap;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .dish-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      box-shadow: var(--shadow);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .dish-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .dish-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.38rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.2;
+      margin-bottom: 5px;
+    }
+
+    .dish-desc {
+      font-size: 0.87rem;
+      color: var(--text-muted);
+      line-height: 1.48;
+    }
+
+    .dish-weight {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 0.76rem;
+      color: var(--text-dim);
+      background: var(--bg-main);
+      padding: 2px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .dish-price {
+      font-weight: 600;
+      font-size: 0.96rem;
+      color: var(--accent);
+      white-space: nowrap;
+      background: var(--price-bg);
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .footer {
+      background: var(--bg-footer);
+      border-top: 1px solid var(--border);
+      padding: 34px 0;
+      text-align: center;
+      color: var(--text-dim);
+      font-size: 0.88rem;
+    }
+
+    .owner-sign {
+      color: var(--text-main);
+      font-size: 0.96rem;
+      margin-bottom: 8px;
+    }
+
+    .owner-sign strong { color: var(--accent); }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: var(--modal-backdrop);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 16px;
+      opacity: 0;
+      transition: opacity 0.28s ease;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+      opacity: 1;
+    }
+
+    .modal {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 22px;
+      max-width: 540px;
+      width: 100%;
+      padding: 26px 22px;
+      position: relative;
+      box-shadow: var(--shadow);
+      max-height: 88vh;
+      overflow-y: auto;
+      animation: modalAppear 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      font-size: 1.25rem;
+      cursor: pointer;
+      color: var(--text-main);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .modal-close:hover {
+      transform: rotate(90deg);
+      border-color: var(--accent);
+    }
+
+    .modal h3 {
+      font-size: 1.75rem;
+      margin-bottom: 6px;
+      padding-right: 36px;
+    }
+
+    .modal-sub {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      margin-bottom: 18px;
+    }
+
+    .map-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .map-item {
+      background: var(--bg-main);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 15px 16px;
+    }
+
+    .map-item-title {
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .map-item-addr {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .map-item-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    @media (max-width: 920px) {
+      .menu-grid,
+      .pizza-cards-grid { grid-template-columns: 1fr; }
+      .nav { display: none; }
+
+      .nav.open {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: var(--bg-main);
+        padding: 18px 24px 22px;
+        border-bottom: 1px solid var(--border);
+        box-shadow: var(--shadow);
+        animation: slideFromTop 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+
+      .nav.open a {
+        font-size: 1rem;
+        padding: 6px 0;
+        display: block;
+      }
+
+      .burger {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .container { padding: 0 16px; }
+      .header { padding: 10px 0; }
+      .brand-title { font-size: 1.32rem; letter-spacing: 0.12em; }
+      .brand-sub { font-size: 0.5rem; letter-spacing: 0.14em; }
+      .header-btns { gap: 6px; }
+      .theme-btn { padding: 7px 10px; font-size: 0.78rem; }
+      .header-btns .btn-olive { padding: 8px 13px; font-size: 0.8rem; min-height: 38px; }
+      .menu-page { padding: 32px 0 56px; }
+      .pizza-item-card { padding: 18px 14px; border-radius: 18px; }
+
+      .emily-pizza-banner {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 14px 16px;
+        gap: 14px;
+        border-radius: 18px;
+      }
+
+      .pizza-hero-photo {
+        width: 104px;
+        height: 104px;
+      }
+
+      .pizza-item-card .photo-slot {
+        height: 250px;
+      }
+
+      .cat-tabs {
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        overflow-x: auto;
+        padding-bottom: 6px;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+
+      .cat-tabs::-webkit-scrollbar { display: none; }
+
+      .cat-btn {
+        flex-shrink: 0;
+        padding: 9px 16px;
+        font-size: 0.85rem;
+      }
+
+      .dish-card { padding: 16px; gap: 10px; }
+      .dish-name { font-size: 1.28rem; }
+      .dish-price { font-size: 0.9rem; padding: 5px 11px; }
+      .map-item-actions { flex-direction: column; }
+      .map-item-actions .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-curtain" id="pageCurtain"></div>
+
+  <header class="header header-enter">
+    <div class="container header-inner">
+      <a href="index.html" data-smooth-nav class="brand">
+        <span class="brand-title">MICHELLE</span>
+        <span class="brand-sub">coffee &amp; bakery &amp; food</span>
+      </a>
+
+      <ul class="nav" id="mainNav">
+        <li><a href="index.html#locations" data-smooth-nav>Наші заклади</a></li>
+        <li><a href="menu.html" class="active">Меню</a></li>
+        <li><a href="index.html#contacts" data-smooth-nav>Графік роботи</a></li>
+      </ul>
+
+      <div class="header-btns">
+        <button type="button" class="theme-btn" id="themeToggleBtn" aria-label="Перемкнути тему">
+          <span id="themeIcon">☀️</span>
+          <span id="themeLabel">Світла</span>
+        </button>
+        <button type="button" class="btn btn-olive" id="openMapModal">На карті</button>
+        <button type="button" class="burger" id="burgerBtn" aria-label="Меню">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="menu-page">
+    <div class="container">
+      <div class="page-top-bar top-bar-enter">
+        <a href="index.html" data-smooth-nav class="btn btn-dark">← На головну</a>
+      </div>
+
+      <div class="section-header title-enter">
+        <div class="section-eyebrow">MICHELLE coffee &amp; bakery &amp; food</div>
+        <h1 class="section-title">Наше меню</h1>
+        <p class="section-desc">
+          Кава, сніданки, бургери, пасти, салати та піца hey Emily pizza.
+        </p>
+        <div class="kitchen-banner">
+          На <strong>MICHELLE на Парковій</strong> — приготування з-під ножа, доставка по закладах і місту. На <strong>Грушевського</strong> та <strong>пл. Соборній</strong> — доставка з Паркової.
+        </div>
+      </div>
+
+      <div class="menu-controls controls-enter">
+        <div class="search-box">
+          <input type="text" id="menuSearch" maxlength="100" placeholder="Пошук кави, піци або позиції..." />
+        </div>
+
+        <div class="cat-tabs" id="catTabs">
+          <button type="button" class="cat-btn active" data-cat="all">Усе меню</button>
+          <button type="button" class="cat-btn" data-cat="coffee">Кава та напої</button>
+          <button type="button" class="cat-btn" data-cat="pizza">Піца (hey Emily pizza)</button>
+          <button type="button" class="cat-btn" data-cat="breakfast">Сніданки</button>
+          <button type="button" class="cat-btn" data-cat="burgers">Бургери</button>
+          <button type="button" class="cat-btn" data-cat="croissants">Круасани</button>
+          <button type="button" class="cat-btn" data-cat="pasta">Пасти</button>
+          <button type="button" class="cat-btn" data-cat="salads">Салати</button>
+          <button type="button" class="cat-btn" data-cat="snacks">Закуски та соуси</button>
+        </div>
+      </div>
+
+      <div class="grid-stage" id="gridStage">
+        <section class="emily-pizza-banner anim-up" id="emilyPizzaBanner" style="display:none;">
+          <div class="pizza-hero-photo" id="pizzaLogoSlot">
+            <img id="pizzaLogoImg" alt="hey Emily pizza" />
+            <div class="slot-placeholder">
+              <strong>Логотип hey Emily</strong>
+              <span class="slot-code">img/hey-emily-pizza-logo.png</span>
+            </div>
+          </div>
+
+          <div class="emily-banner-content">
+            <div class="emily-tag">🍕 Окреме меню піци</div>
+            <h2 class="emily-title">Меню піци • <span>hey Emily pizza</span></h2>
+            <p class="emily-desc">
+              Окреме меню від <strong>hey Emily pizza</strong>. Кожна піца має фото, опис і ціну. <strong>Доставка безкоштовна</strong>.
+            </p>
+            <div class="pizza-order-bar">
+              <span class="free-delivery-pill">✓ Доставка безкоштовна</span>
+              <a href="tel:+380774727700" class="btn btn-dark">+38 (077) 472 77 00</a>
+              <a href="tel:+380734727700" class="btn btn-dark">+38 (073) 472 77 00</a>
+            </div>
+          </div>
+        </section>
+
+        <div class="pizza-cards-grid" id="pizzaCardsGrid" style="display:none;"></div>
+        <div class="menu-grid" id="menuGrid"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="owner-sign">
+        <strong>Якимович Ольга</strong> — Власниця закладів MICHELLE та hey Emily pizza • <strong>0634047600</strong>
+      </div>
+      <div>© 2026 MICHELLE • coffee &amp; bakery &amp; food • Малин, Житомирська область</div>
+    </div>
+  </footer>
+
+  <div class="modal-overlay" id="mapModal" role="dialog" aria-modal="true" aria-labelledby="mapModalTitle">
+    <div class="modal">
+      <button type="button" class="modal-close" data-close="mapModal" aria-label="Закрити">×</button>
+      <h3 id="mapModalTitle">Знайти MICHELLE на карті</h3>
+      <p class="modal-sub">Оберіть локацію, щоб прокласти маршрут:</p>
+      <div class="map-list" id="modalMapList"></div>
+    </div>
+  </div>
+
+  <script>
+    'use strict';
+
+    const curtain = document.getElementById('pageCurtain');
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => curtain.classList.add('hidden'));
+    });
+
+    window.addEventListener('pageshow', e => {
+      if (e.persisted) curtain.classList.add('hidden');
+    });
+
+    document.querySelectorAll('a[data-smooth-nav]').forEach(link => {
+      link.addEventListener('click', e => {
+        const href = link.getAttribute('href');
+        if (!href || e.metaKey || e.ctrlKey || e.shiftKey) return;
+        e.preventDefault();
+        curtain.classList.remove('hidden');
+        setTimeout(() => {
+          window.location.href = href;
+        }, 260);
+      });
+    });
+
+    function escapeHtml(value) {
+      return String(value)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function safeImagePath(path) {
+      const cleaned = String(path).trim();
+      return /^img\/[a-zA-Z0-9._-]+$/.test(cleaned) ? cleaned : '';
+    }
+
+    function safeMapsUrl(url) {
+      try {
+        const parsed = new URL(String(url));
+        if (parsed.protocol === 'https:' && parsed.hostname.endsWith('google.com')) {
+          return parsed.toString();
+        }
+      } catch (_) {
+        return '#';
+      }
+      return '#';
+    }
+
+    function bindSafeImage(imgEl, slotEl, src) {
+      const validSrc = safeImagePath(src);
+      if (!validSrc || !imgEl || !slotEl) return;
+      slotEl.classList.remove('has-photo');
+      imgEl.onload = () => slotEl.classList.add('has-photo');
+      imgEl.onerror = () => {
+        slotEl.classList.remove('has-photo');
+        imgEl.removeAttribute('src');
+      };
+      imgEl.src = validSrc;
+    }
+
+    const htmlEl = document.documentElement;
+    const themeToggleBtn = document.getElementById('themeToggleBtn');
+    const themeIcon = document.getElementById('themeIcon');
+    const themeLabel = document.getElementById('themeLabel');
+
+    function applyTheme(theme) {
+      const normalized = theme === 'light' ? 'light' : 'dark';
+      htmlEl.setAttribute('data-theme', normalized);
+      try {
+        localStorage.setItem('michelle_theme', normalized);
+      } catch (_) {}
+      if (normalized === 'dark') {
+        themeIcon.textContent = '☀️';
+        themeLabel.textContent = 'Світла';
+      } else {
+        themeIcon.textContent = '🌙';
+        themeLabel.textContent = 'Темна';
+      }
+    }
+
+    let savedTheme = 'dark';
+    try {
+      savedTheme = localStorage.getItem('michelle_theme') || 'dark';
+    } catch (_) {}
+    applyTheme(savedTheme);
+
+    themeToggleBtn.addEventListener('click', () => {
+      const next = htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+    });
+
+    bindSafeImage(
+      document.getElementById('pizzaLogoImg'),
+      document.getElementById('pizzaLogoSlot'),
+      'img/hey-emily-pizza-logo.png'
+    );
+
+    const venues = [
+      {
+        name: 'MICHELLE на Парковій',
+        note: 'Приготування з-під ножа, доставка по закладах і місту.',
+        mapUrl: "https://www.google.com/maps/search/?api=1&query=%D0%9A%D0%B0%D0%B2%27%D1%8F%D1%80%D0%BD%D1%8F+MICHELLE,+%D0%B2%D1%83%D0%BB%D0%B8%D1%86%D1%8F+%D0%9F%D0%B0%D1%80%D0%BA%D0%BE%D0%B2%D0%B0,+3%D0%B0,+%D0%9C%D0%B0%D0%BB%D0%B8%D0%BD,+%D0%96%D0%B8%D1%82%D0%BE%D0%BC%D0%B8%D1%80%D1%81%D1%8C%D0%BA%D0%B0+%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C,+11601"
+      },
+      {
+        name: 'MICHELLE на Грушевського',
+        note: 'Доставка з Паркової.',
+        mapUrl: "https://www.google.com/maps/search/?api=1&query=%D0%9A%D0%B0%D0%B2%27%D1%8F%D1%80%D0%BD%D1%8F+MICHELLE,+%D0%B2%D1%83%D0%BB%D0%B8%D1%86%D1%8F+%D0%93%D1%80%D1%83%D1%88%D0%B5%D0%B2%D1%81%D1%8C%D0%BA%D0%BE%D0%B3%D0%BE,+27/2,+%D0%9C%D0%B0%D0%BB%D0%B8%D0%BD,+%D0%96%D0%B8%D1%82%D0%BE%D0%BC%D0%B8%D1%80%D1%81%D1%8C%D0%BA%D0%B0+%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C,+11601"
+      },
+      {
+        name: 'MICHELLE На пл.Соборній',
+        note: 'Доставка з Паркової.',
+        mapUrl: "https://www.google.com/maps/search/?api=1&query=%D0%9A%D0%B0%D0%B2%27%D1%8F%D1%80%D0%BD%D1%8F+MICHELLE,+%D0%BF%D0%BB%D0%BE%D1%89%D0%B0+%D0%A1%D0%BE%D0%B1%D0%BE%D1%80%D0%BD%D0%B0,+%D0%9C%D0%B0%D0%BB%D0%B8%D0%BD,+%D0%96%D0%B8%D1%82%D0%BE%D0%BC%D0%B8%D1%80%D1%81%D1%8C%D0%BA%D0%B0+%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C,+11600"
+      }
+    ];
+
+    const pizzaMenu = [
+      {
+        name: 'Салямі',
+        desc: 'Томатна база, моцарела та пікантна салямі. Доставка безкоштовна.',
+        price: '290 ₴',
+        photo: 'img/salami.jpg'
+      },
+      {
+        name: 'Маргарита',
+        desc: 'Класична томатна база, тягуча моцарела та ароматний базилік. Доставка безкоштовна.',
+        price: '240 ₴',
+        photo: 'img/margherita.jpg'
+      },
+      {
+        name: 'Капрічоза',
+        desc: 'Томатна база, моцарела, шинка, печериці та соковиті томати чері. Доставка безкоштовна.',
+        price: '300 ₴',
+        photo: 'img/capricciosa.jpg'
+      },
+      {
+        name: '4 Сири',
+        desc: 'Вершкова база, моцарела, горгонзола, дорблю та пармезан для поціновувачів сиру. Доставка безкоштовна.',
+        price: '310 ₴',
+        photo: 'img/four-cheese.jpg'
+      },
+      {
+        name: 'Прошуто та Інжир',
+        desc: 'Томатна база, ніжна моцарела, ароматне прошуто, інжирний конфітюр та свіжа рукола. Доставка безкоштовна.',
+        price: '340 ₴',
+        photo: 'img/prosciutto-fig.jpg'
+      },
+      {
+        name: 'Мортаделла та Страчателла',
+        desc: 'Вершкова база, моцарела, італійська мортаделла, вершкова страчателла та фісташка. Доставка безкоштовна.',
+        price: '340 ₴',
+        photo: 'img/mortadella-stracciatella.jpg'
+      },
+      {
+        name: 'Трюфельна з Грибами',
+        desc: 'Вершкова база, моцарела, сир брі, гриби, печериці та витриманий пармезан. Доставка безкоштовна.',
+        price: '330 ₴',
+        photo: 'img/truffle-mushroom.jpg'
+      },
+      {
+        name: 'Бурата та Крудо',
+        desc: 'Томатна база, моцарела, прошуто, томати чері, ціла бурата та свіжий базилік. Доставка безкоштовна.',
+        price: '370 ₴',
+        photo: 'img/burrata-crudo.jpg'
+      }
+    ];
+
+    const menuItems = [
+      { cat: 'coffee', name: 'Рістрето', desc: 'Кава • об’єм S', weight: 'S', price: '40 ₴' },
+      { cat: 'coffee', name: 'Еспресо', desc: 'Кава • об’єм S', weight: 'S', price: '40 ₴' },
+      { cat: 'coffee', name: 'Доппіо', desc: 'Кава • подвійний об’єм', weight: 'Подвійний', price: '60 ₴' },
+      { cat: 'coffee', name: 'Макіато', desc: 'Кава', weight: '', price: '45 ₴' },
+      { cat: 'coffee', name: 'Американо', desc: 'Кава', weight: '', price: '40 ₴' },
+      { cat: 'coffee', name: 'Подвійний американо', desc: 'Кава', weight: '', price: '60 ₴' },
+      { cat: 'coffee', name: 'Флет уайт', desc: 'Кава', weight: '', price: '70 ₴' },
+      { cat: 'coffee', name: 'Капучино', desc: 'Кава • розміри S | M | L', weight: 'S | M | L', price: '50 | 55 | 75 ₴' },
+      { cat: 'coffee', name: 'Лате', desc: 'Кава • розміри S | M | L', weight: 'S | M | L', price: '55 | 60 | 80 ₴' },
+      { cat: 'coffee', name: 'Раф', desc: 'Кава • розміри S | M | L', weight: 'S | M | L', price: '60 | 70 | 85 ₴' },
+
+      { cat: 'coffee', name: 'Мигдальне лате', desc: 'Кава на рослинному молоці • S | M | L', weight: 'S | M | L', price: '80 | 90 | 100 ₴' },
+      { cat: 'coffee', name: 'Кокосове лате', desc: 'Кава на рослинному молоці • S | M | L', weight: 'S | M | L', price: '80 | 90 | 100 ₴' },
+      { cat: 'coffee', name: 'Безлактозне лате', desc: 'Кава на рослинному молоці • S | M | L', weight: 'S | M | L', price: '80 | 90 | 100 ₴' },
+      { cat: 'coffee', name: 'Мигдальне капучино', desc: 'Кава на рослинному молоці • S | M | L', weight: 'S | M | L', price: '80 | 90 | 100 ₴' },
+      { cat: 'coffee', name: 'Кокосове капучино', desc: 'Кава на рослинному молоці • S | M | L', weight: 'S | M | L', price: '80 | 90 | 100 ₴' },
+      { cat: 'coffee', name: 'Безлактозне капучино', desc: 'Кава на рослинному молоці • S | M | L', weight: 'S | M | L', price: '80 | 90 | 100 ₴' },
+
+      { cat: 'coffee', name: 'Ваніла карамель лате', desc: 'Авторська кава • S | M | L', weight: 'S | M | L', price: '65 | 75 | 90 ₴' },
+      { cat: 'coffee', name: 'Хатімокко', desc: 'Авторська кава • S | M | L', weight: 'S | M | L', price: '90 | 100 | 120 ₴' },
+      { cat: 'coffee', name: 'Тропікано', desc: 'Авторська кава • S | M | L', weight: 'S | M | L', price: '60 | 65 | 85 ₴' },
+
+      { cat: 'coffee', name: 'Какао', desc: 'Не кава • S | M | L', weight: 'S | M | L', price: '55 | 65 | 75 ₴' },
+      { cat: 'coffee', name: 'Шоколад', desc: 'Не кава • S | M | L', weight: 'S | M | L', price: '65 | 75 | 95 ₴' },
+      { cat: 'coffee', name: 'Дитячий шейк', desc: 'Не кава • S | M | L', weight: 'S | M | L', price: '50 | 55 | 60 ₴' },
+      { cat: 'coffee', name: 'Матча з молоком', desc: 'Не кава • S | M | L', weight: 'S | M | L', price: '55 | 60 | 65 ₴' },
+      { cat: 'coffee', name: 'Матча без молока', desc: 'Не кава • S | M | L', weight: 'S | M | L', price: '50 | 55 | 60 ₴' },
+      { cat: 'coffee', name: 'Чай натуральний', desc: 'Не кава • S | M | L', weight: 'S | M | L', price: '70 | 80 | 100 ₴' },
+      { cat: 'coffee', name: 'Чай заварний', desc: 'Чорний, зелений, червоний, трав’яний • S | M | L', weight: 'S | M | L', price: '40 | 50 | 70 ₴' },
+
+      { cat: 'coffee', name: 'Добавка: Лимон', desc: 'До напоїв', weight: 'Добавка', price: '5 ₴' },
+      { cat: 'coffee', name: 'Добавка: Молоко', desc: 'До напоїв', weight: 'Добавка', price: '5 ₴' },
+      { cat: 'coffee', name: 'Добавка: Апельсин', desc: 'До напоїв', weight: 'Добавка', price: '10 ₴' },
+      { cat: 'coffee', name: 'Добавка: Сироп', desc: 'До напоїв', weight: 'Добавка', price: '10 ₴' },
+      { cat: 'coffee', name: 'Добавка: Маршмелоу', desc: 'До напоїв', weight: 'Добавка', price: '15 ₴' },
+
+      { cat: 'breakfast', name: 'Американські панкейки', desc: 'Сметана, сезонні ягоди, мед.', weight: '250 г', price: '160 ₴' },
+      { cat: 'breakfast', name: 'Вівсянка з сезонними ягодами', desc: 'Вівсянка на безлактозному молоці з чіа, медом та сезонними ягодами.', weight: '300 г', price: '150 ₴' },
+      { cat: 'breakfast', name: 'Бельгійська вафля «Лосось»', desc: 'Бельгійські вафлі, лосось, яйце пашот, гуакамоле, салат.', weight: '300 г', price: '180 ₴' },
+      { cat: 'breakfast', name: 'Бельгійська вафля «Згущенка – морозиво»', desc: 'Бельгійські вафлі зі згущеним молоком, морозивом та сезонними фруктами.', weight: '250 г', price: '150 ₴' },
+      { cat: 'breakfast', name: 'Сирники ванільні', desc: 'Ванільні сирники із сезонними ягодами. З заварним кремом або сметаною.', weight: '285 г', price: '170 ₴' },
+      { cat: 'breakfast', name: 'Млинці з ягодами', desc: 'Млинці з сезонними ягодами. Згущене молоко, сметана або джем на вибір.', weight: '300 г', price: '160 ₴' },
+      { cat: 'breakfast', name: 'Сирники макові', desc: 'Макові сирники із сезонними ягодами. З заварним кремом або сметаною.', weight: '285 г', price: '180 ₴' },
+      { cat: 'breakfast', name: 'Брускета «Тартар»', desc: 'Брускета, бекон, яйце пашот, соус тартар, чері.', weight: '275 г', price: '180 ₴' },
+
+      { cat: 'burgers', name: 'Чізбургер Big', desc: 'Булочка бріош, яловича котлета, бургерний соус, листя салату, томат. Картопля фрі, кетчуп.', weight: '', price: '230 ₴' },
+      { cat: 'burgers', name: 'Чізбургер Chicken', desc: 'Булочка бріош, chicken-котлета, бургерний соус, листя салату, томат. Картопля фрі, кетчуп.', weight: '', price: '220 ₴' },
+      { cat: 'burgers', name: 'Chicken Бургер', desc: 'Булочка бріош, куряча котлета, вершковий соус з кукурудзою, огірок, томати чері. Картопля фрі, кетчуп.', weight: '', price: '270 ₴' },
+      { cat: 'burgers', name: 'Beef-Бургер', desc: 'Булочка бріош, яловича котлета, сир камамбер, синя цибуля, соус смородиновий, овочі. Картопля фрі, кетчуп.', weight: '', price: '290 ₴' },
+      { cat: 'burgers', name: 'Fish Бургер', desc: 'Булочка бріош, філе лосося, соус тартар, листя салату, огірок свіжий, цибуля марс. Картопля фрі, соус дорблю.', weight: '', price: '320 ₴' },
+      { cat: 'burgers', name: 'Chicken Avo Brioche', desc: 'Булочка бріош, куряче філе (грудка), авокадо, соус айолі, листя салату, томат. Картопля фрі, кетчуп.', weight: '', price: '270 ₴' },
+
+      { cat: 'croissants', name: 'Мисливський BBQ', desc: 'Листя салату, мисливські сосиски на грилі, томатна сальса з кетчупом гриль, сир чеддер.', weight: '', price: '210 ₴' },
+      { cat: 'croissants', name: 'Грильове курча', desc: 'Мариновані томати, курка смажена на грилі, синя цибуля, листя салату, лимонно-гірчичний соус.', weight: '', price: '210 ₴' },
+      { cat: 'croissants', name: 'Капрійський', desc: 'Капрезе (веганський), соус песто з петрушкою, помідор, моцарела, рукола.', weight: '', price: '180 ₴' },
+      { cat: 'croissants', name: 'Атмосферний лосось', desc: 'Лосось, листя салату, яєчний крамбл, соус тартар.', weight: '', price: '220 ₴' },
+      { cat: 'croissants', name: 'Болгарський Vepro', desc: 'Бекон, печений болгарський перець, фета, рукола, часникова заправка.', weight: '', price: '200 ₴' },
+
+      { cat: 'pasta', name: 'Паста «Nordic Cream»', desc: 'Паста Tagliatelle, вершковий соус, чері, лосось.', weight: '330 г', price: '220 ₴' },
+      { cat: 'pasta', name: 'Паста «Carbonara»', desc: 'Паста Spaghetti, яйце, пармезан, бекон.', weight: '330 г', price: '200 ₴' },
+      { cat: 'pasta', name: 'Паста «Manzo & Pancetta»', desc: 'Паста Penne, яловичий фарш, бекон, пармезан, чері.', weight: '330 г', price: '230 ₴' },
+      { cat: 'pasta', name: 'Паста «Rosso Mare»', desc: 'Паста Tagliatelle, томатний соус, смажена креветка, зерно, чері.', weight: '330 г', price: '225 ₴' },
+
+      { cat: 'salads', name: 'Салат «Lagoon Salad»', desc: 'Мікс салату, креветка, манго, гірчично-медова заправка.', weight: '300 г', price: '260 ₴' },
+      { cat: 'salads', name: 'Салат «Цезар Classic»', desc: 'Ромен, пармезан, перепелині яйця, чері, курка гриль, крутони, заправка «Цезар».', weight: '300 г', price: '260 ₴' },
+      { cat: 'salads', name: 'Салат «Груша Dorblu»', desc: 'Мікс салату, хамон, сир дорблю, карамелізована груша, горіхи грецькі, гірчично-медовий соус.', weight: '300 г', price: '255 ₴' },
+      { cat: 'salads', name: 'Салат «Fire Mix»', desc: 'Мікс салату, курячі стріпси, пармезан, бейбі кукурудза, авторський соус, томати чері.', weight: '310 г', price: '220 ₴' },
+      { cat: 'salads', name: 'Салат «Mare Fresco»', desc: 'Мікс салату, креветка темпура, томати чері, огірок, авторський соус.', weight: '270 г', price: '270 ₴' },
+
+      { cat: 'snacks', name: 'Нагетси', desc: 'Хрусткі курячі нагетси на вибір: 6 шт або 9 шт.', weight: '6 шт | 9 шт', price: '130 | 175 ₴' },
+      { cat: 'snacks', name: 'Стріпси', desc: 'Соковиті курячі стріпси у хрусткій паніровці.', weight: '6 шт | 9 шт', price: '150 | 180 ₴' },
+      { cat: 'snacks', name: 'Сирні палички', desc: 'Ніжний тягучий сир у золотистій скоринці.', weight: '9 шт', price: '180 ₴' },
+      { cat: 'snacks', name: 'Крильця', desc: 'Апетитні курячі крильця (6 шт або 9 шт).', weight: '6 шт | 9 шт', price: '250 ₴' },
+      { cat: 'snacks', name: 'Картопля фрі', desc: 'Золотиста картопля фрі порції M або L.', weight: 'M | L', price: '80 | 130 ₴' },
+      { cat: 'snacks', name: 'Корн-дог', desc: 'Класичний корн-дог у хрусткому тісті.', weight: '', price: '180 ₴' },
+      { cat: 'snacks', name: 'Креветка темпура', desc: 'Тигрові креветки у легкому клярі темпура.', weight: '5 шт', price: '220 ₴' },
+      { cat: 'snacks', name: 'Соуси', desc: 'На вибір: сирний, кисло-солодкий, часниковий, барбекю, тартар, кетчуп.', weight: '1 порція', price: '20 ₴' }
+    ];
+
+    const gridStage = document.getElementById('gridStage');
+    const menuGrid = document.getElementById('menuGrid');
+    const pizzaCardsGrid = document.getElementById('pizzaCardsGrid');
+    const catBtns = document.querySelectorAll('.cat-btn');
+    const menuSearch = document.getElementById('menuSearch');
+    const emilyPizzaBanner = document.getElementById('emilyPizzaBanner');
+    let activeCat = 'all';
+
+    function renderEmptyMessage(container, text) {
+      container.innerHTML = '';
+      const p = document.createElement('p');
+      p.style.cssText = 'color:var(--text-muted); grid-column:1/-1; text-align:center;';
+      p.textContent = text;
+      container.appendChild(p);
+    }
+
+    function renderPizzaCards(query = '') {
+      const filteredPizza = pizzaMenu.filter(p =>
+        !query || p.name.toLowerCase().includes(query) || p.desc.toLowerCase().includes(query)
+      );
+
+      if (!filteredPizza.length) {
+        renderEmptyMessage(pizzaCardsGrid, 'За вашим запитом піцу не знайдено.');
+        return;
+      }
+
+      pizzaCardsGrid.innerHTML = filteredPizza.map((p, i) => {
+        const animClass = i % 2 === 0 ? 'anim-left' : 'anim-right';
+        const delay = Math.min(i, 6) * 0.045;
+        const safeName = escapeHtml(p.name);
+        const safeDesc = escapeHtml(p.desc);
+        const safePrice = escapeHtml(p.price);
+        const safePath = escapeHtml(safeImagePath(p.photo));
+        return `
+          <article class="pizza-item-card ${animClass}" style="animation-delay:${delay}s">
+            <div class="photo-slot" data-pizza-slot="${i}">
+              <img alt="Піца ${safeName}" />
+              <div class="slot-placeholder">
+                <strong>Фото для «${safeName}»</strong>
+                Покладіть фото у папку:
+                <span class="slot-code">${safePath}</span>
+              </div>
+            </div>
+
+            <div class="pizza-card-body">
+              <h3 class="pizza-card-name">${safeName}</h3>
+              <p class="pizza-card-desc">${safeDesc}</p>
+            </div>
+
+            <div class="pizza-card-bottom">
+              <div class="pizza-bottom-price">${safePrice}</div>
+              <a href="tel:+380774727700" class="btn btn-dark">Замовити</a>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      filteredPizza.forEach((p, i) => {
+        const slotEl = pizzaCardsGrid.querySelector(`[data-pizza-slot="${i}"]`);
+        const imgEl = slotEl ? slotEl.querySelector('img') : null;
+        bindSafeImage(imgEl, slotEl, p.photo);
+      });
+    }
+
+    function renderMenuContent() {
+      const q = menuSearch.value.trim().toLowerCase();
+
+      emilyPizzaBanner.style.display = (activeCat === 'pizza' && !q) ? 'flex' : 'none';
+      pizzaCardsGrid.style.display = (activeCat === 'pizza') ? 'grid' : 'none';
+
+      if (activeCat === 'pizza') {
+        menuGrid.innerHTML = '';
+        renderPizzaCards(q);
+        return;
+      }
+
+      const filtered = menuItems.filter(item => {
+        const matchCat = activeCat === 'all' || item.cat === activeCat;
+        const matchQuery = !q || item.name.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q);
+        return matchCat && matchQuery;
+      });
+
+      if (!filtered.length) {
+        renderEmptyMessage(menuGrid, 'За вашим запитом нічого не знайдено.');
+        return;
+      }
+
+      menuGrid.innerHTML = filtered.map((item, i) => {
+        const shouldAnimate = i < 12;
+        const animClass = shouldAnimate ? (i % 2 === 0 ? 'anim-left' : 'anim-right') : '';
+        const styleAttr = shouldAnimate ? `style="animation-delay:${i * 0.025}s"` : '';
+        return `
+          <div class="dish-card ${animClass}" ${styleAttr}>
+            <div>
+              <div class="dish-name">${escapeHtml(item.name)}</div>
+              <div class="dish-desc">${escapeHtml(item.desc)}</div>
+              ${item.weight ? `<span class="dish-weight">${escapeHtml(item.weight)}</span>` : ''}
+            </div>
+            <div class="dish-price">${escapeHtml(item.price)}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function switchMenuSmoothly() {
+      gridStage.classList.add('is-fading');
+      setTimeout(() => {
+        renderMenuContent();
+        gridStage.classList.remove('is-fading');
+      }, 140);
+    }
+
+    catBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (btn.classList.contains('active')) return;
+        catBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeCat = btn.dataset.cat;
+        switchMenuSmoothly();
+      });
+    });
+
+    menuSearch.addEventListener('input', renderMenuContent);
+    renderMenuContent();
+
+    const modalMapList = document.getElementById('modalMapList');
+    modalMapList.innerHTML = venues.map(v => `
+      <div class="map-item">
+        <div class="map-item-title">${escapeHtml(v.name)}</div>
+        <div class="map-item-addr">${escapeHtml(v.note)}</div>
+        <div class="map-item-actions">
+          <a href="${escapeHtml(safeMapsUrl(v.mapUrl))}" target="_blank" rel="noopener noreferrer" class="btn btn-olive">Прокласти маршрут</a>
+        </div>
+      </div>
+    `).join('');
+
+    const mapModal = document.getElementById('mapModal');
+    const openModal = () => mapModal.classList.add('open');
+    const closeModal = () => mapModal.classList.remove('open');
+
+    document.getElementById('openMapModal').addEventListener('click', openModal);
+    document.querySelectorAll('[data-close]').forEach(btn => btn.addEventListener('click', closeModal));
+    mapModal.addEventListener('click', e => { if (e.target === mapModal) closeModal(); });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && mapModal.classList.contains('open')) closeModal();
+    });
+
+    const burgerBtn = document.getElementById('burgerBtn');
+    const mainNav = document.getElementById('mainNav');
+    burgerBtn.addEventListener('click', () => mainNav.classList.toggle('open'));
+    mainNav.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => mainNav.classList.remove('open'));
+    });
+  </script>
+</body>
+</html>
