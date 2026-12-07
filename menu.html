@@ -684,21 +684,42 @@
     .pizza-card-body {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 6px;
     }
 
     .pizza-card-name {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.6rem;
+      font-size: 1.65rem;
       font-weight: 700;
       color: var(--text-main);
-      line-height: 1.15;
+      line-height: 1.12;
+      letter-spacing: 0.04em;
+    }
+
+    .pizza-card-ua {
+      font-size: 0.9rem;
+      color: var(--pizza-accent);
+      font-weight: 500;
+    }
+
+    .pizza-card-size {
+      display: inline-block;
+      align-self: flex-start;
+      margin-top: 2px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--bg-main);
+      padding: 3px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
     }
 
     .pizza-card-desc {
       font-size: 0.92rem;
       color: var(--text-muted);
       line-height: 1.5;
+      margin-top: 2px;
     }
 
     .pizza-card-bottom {
@@ -1024,7 +1045,7 @@
           Кава, сніданки, бургери, пасти, салати та піца hey Emily pizza.
         </p>
         <div class="kitchen-banner">
-          На <strong>MICHELLE на Парковій</strong> — приготування з-під ножа, доставка по закладах і місту. На <strong>Грушевського</strong> та <strong>пл. Соборній</strong> — доставка з Паркової.
+          Замовлення готуються на <strong>MICHELLE на Парковій</strong> з доставкою на <strong>Грушевського</strong>, <strong>пл. Соборну</strong> та по місту.
         </div>
       </div>
 
@@ -1057,10 +1078,10 @@
           </div>
 
           <div class="emily-banner-content">
-            <div class="emily-tag">🍕 Окреме меню піци</div>
+            <div class="emily-tag">🍕 Окреме меню піци • Ø 30 см</div>
             <h2 class="emily-title">Меню піци • <span>hey Emily pizza</span></h2>
             <p class="emily-desc">
-              Окреме меню від <strong>hey Emily pizza</strong>. Кожна піца має фото, опис і ціну. <strong>Доставка безкоштовна</strong>.
+              Окреме меню від <strong>hey Emily pizza</strong> (діаметр усіх піц — <strong>30 см</strong>). <strong>Доставка безкоштовна</strong>.
             </p>
             <div class="pizza-order-bar">
               <span class="free-delivery-pill">✓ Доставка безкоштовна</span>
@@ -1213,50 +1234,66 @@
 
     const pizzaMenu = [
       {
-        name: 'Салямі',
-        desc: 'Томатна база, моцарела та пікантна салямі. Доставка безкоштовна.',
+        name: 'SALAMI',
+        uaName: '(Салямі)',
+        size: 'Діаметр 30 см',
+        desc: 'Томатна база, моцарела, салямі.',
         price: '290 ₴',
         photo: 'img/salami.jpg'
       },
       {
-        name: 'Маргарита',
-        desc: 'Класична томатна база, тягуча моцарела та ароматний базилік. Доставка безкоштовна.',
+        name: 'MARGHARITA',
+        uaName: '(Маргарита)',
+        size: 'Діаметр 30 см',
+        desc: 'Томатна база, моцарела, базилік.',
         price: '240 ₴',
         photo: 'img/margherita.jpg'
       },
       {
-        name: 'Капрічоза',
-        desc: 'Томатна база, моцарела, шинка, печериці та соковиті томати чері. Доставка безкоштовна.',
+        name: 'CAPRICCIOSA',
+        uaName: '(Капрічоза)',
+        size: 'Діаметр 30 см',
+        desc: 'Томатна база, моцарела, шинка, печериці, томати чері.',
         price: '300 ₴',
         photo: 'img/capricciosa.jpg'
       },
       {
-        name: '4 Сири',
-        desc: 'Вершкова база, моцарела, горгонзола, дорблю та пармезан для поціновувачів сиру. Доставка безкоштовна.',
+        name: '4 FORMAGGIO',
+        uaName: '(4 Сири)',
+        size: 'Діаметр 30 см',
+        desc: 'Вершкова база, моцарела, горгонзола, дорблю, пармезан.',
         price: '310 ₴',
         photo: 'img/four-cheese.jpg'
       },
       {
-        name: 'Прошуто та Інжир',
-        desc: 'Томатна база, ніжна моцарела, ароматне прошуто, інжирний конфітюр та свіжа рукола. Доставка безкоштовна.',
+        name: 'PROSCIUTTO & FIG',
+        uaName: '(Прошуто та Інжир)',
+        size: 'Діаметр 30 см',
+        desc: 'Томатна база, моцарела, прошуто, інжирний конфітюр, рукола.',
         price: '340 ₴',
         photo: 'img/prosciutto-fig.jpg'
       },
       {
-        name: 'Мортаделла та Страчателла',
-        desc: 'Вершкова база, моцарела, італійська мортаделла, вершкова страчателла та фісташка. Доставка безкоштовна.',
+        name: 'MORTADELLA STRACCIATELLA',
+        uaName: '(Мортаделла та Страчателла)',
+        size: 'Діаметр 30 см',
+        desc: 'Вершкова база, моцарела, мортаделла, страчателла, фісташка.',
         price: '340 ₴',
         photo: 'img/mortadella-stracciatella.jpg'
       },
       {
-        name: 'Трюфельна з Грибами',
-        desc: 'Вершкова база, моцарела, сир брі, гриби, печериці та витриманий пармезан. Доставка безкоштовна.',
+        name: 'TRUFFLE MUSHROOM',
+        uaName: '(Трюфельна з Грибами)',
+        size: 'Діаметр 30 см',
+        desc: 'Вершкова база, моцарела, бри, гриби, печериці, пармезан.',
         price: '330 ₴',
         photo: 'img/truffle-mushroom.jpg'
       },
       {
-        name: 'Бурата та Крудо',
-        desc: 'Томатна база, моцарела, прошуто, томати чері, ціла бурата та свіжий базилік. Доставка безкоштовна.',
+        name: 'BURATTA & CRUDO',
+        uaName: '(Бурата та Крудо)',
+        size: 'Діаметр 30 см',
+        desc: 'Томатна база, моцарела, прошуто, чері, бурата, базилік.',
         price: '370 ₴',
         photo: 'img/burrata-crudo.jpg'
       }
@@ -1265,33 +1302,33 @@
     const menuItems = [
       { cat: 'coffee', name: 'Рістрето', desc: 'Кава • об’єм S', weight: 'S', price: '40 ₴' },
       { cat: 'coffee', name: 'Еспресо', desc: 'Кава • об’єм S', weight: 'S', price: '40 ₴' },
-      { cat: 'coffee', name: 'Доппіо', desc: 'Кава • подвійний об’єм', weight: 'Подвійний', price: '60 ₴' },
-      { cat: 'coffee', name: 'Макіато', desc: 'Кава', weight: '', price: '45 ₴' },
-      { cat: 'coffee', name: 'Американо', desc: 'Кава', weight: '', price: '40 ₴' },
-      { cat: 'coffee', name: 'Подвійний американо', desc: 'Кава', weight: '', price: '60 ₴' },
-      { cat: 'coffee', name: 'Флет уайт', desc: 'Кава', weight: '', price: '70 ₴' },
+      { cat: 'coffee', name: 'Доппіо', desc: 'Кава • об’єм S', weight: 'S', price: '60 ₴' },
+      { cat: 'coffee', name: 'Макіато', desc: 'Кава • об’єм S', weight: 'S', price: '45 ₴' },
+      { cat: 'coffee', name: 'Американо', desc: 'Кава • об’єм S', weight: 'S', price: '40 ₴' },
+      { cat: 'coffee', name: 'Подвійний американо', desc: 'Кава • об’єм M', weight: 'M', price: '60 ₴' },
+      { cat: 'coffee', name: 'Флет уайт', desc: 'Кава • об’єм S', weight: 'S', price: '70 ₴' },
       { cat: 'coffee', name: 'Капучино', desc: 'Кава • розміри S | M | L', weight: 'S | M | L', price: '50 | 55 | 75 ₴' },
-      { cat: 'coffee', name: 'Лате', desc: 'Кава • розміри S | M | L', weight: 'S | M | L', price: '55 | 60 | 80 ₴' },
-      { cat: 'coffee', name: 'Раф', desc: 'Кава • розміри S | M | L', weight: 'S | M | L', price: '60 | 70 | 85 ₴' },
+      { cat: 'coffee', name: 'Лате', desc: 'Кава • розміри M | L | XL', weight: 'M | L | XL', price: '55 | 60 | 80 ₴' },
+      { cat: 'coffee', name: 'Раф', desc: 'Кава • розміри M | L | XL', weight: 'M | L | XL', price: '60 | 70 | 85 ₴' },
 
-      { cat: 'coffee', name: 'Мигдальне лате', desc: 'Кава на рослинному молоці • S | M | L', weight: 'S | M | L', price: '80 | 90 | 100 ₴' },
-      { cat: 'coffee', name: 'Кокосове лате', desc: 'Кава на рослинному молоці • S | M | L', weight: 'S | M | L', price: '80 | 90 | 100 ₴' },
-      { cat: 'coffee', name: 'Безлактозне лате', desc: 'Кава на рослинному молоці • S | M | L', weight: 'S | M | L', price: '80 | 90 | 100 ₴' },
-      { cat: 'coffee', name: 'Мигдальне капучино', desc: 'Кава на рослинному молоці • S | M | L', weight: 'S | M | L', price: '80 | 90 | 100 ₴' },
-      { cat: 'coffee', name: 'Кокосове капучино', desc: 'Кава на рослинному молоці • S | M | L', weight: 'S | M | L', price: '80 | 90 | 100 ₴' },
-      { cat: 'coffee', name: 'Безлактозне капучино', desc: 'Кава на рослинному молоці • S | M | L', weight: 'S | M | L', price: '80 | 90 | 100 ₴' },
+      { cat: 'coffee', name: 'Мигдальне лате', desc: 'Кава на рослинному молоці • M | L | XL', weight: 'M | L | XL', price: '80 | 90 | 100 ₴' },
+      { cat: 'coffee', name: 'Кокосове лате', desc: 'Кава на рослинному молоці • M | L | XL', weight: 'M | L | XL', price: '80 | 90 | 100 ₴' },
+      { cat: 'coffee', name: 'Безлактозне лате', desc: 'Кава на рослинному молоці • M | L | XL', weight: 'M | L | XL', price: '80 | 90 | 100 ₴' },
+      { cat: 'coffee', name: 'Мигдальне капучино', desc: 'Кава на рослинному молоці • M | L | XL', weight: 'M | L | XL', price: '80 | 90 | 100 ₴' },
+      { cat: 'coffee', name: 'Кокосове капучино', desc: 'Кава на рослинному молоці • M | L | XL', weight: 'M | L | XL', price: '80 | 90 | 100 ₴' },
+      { cat: 'coffee', name: 'Безлактозне капучино', desc: 'Кава на рослинному молоці • M | L | XL', weight: 'M | L | XL', price: '80 | 90 | 100 ₴' },
 
-      { cat: 'coffee', name: 'Ваніла карамель лате', desc: 'Авторська кава • S | M | L', weight: 'S | M | L', price: '65 | 75 | 90 ₴' },
-      { cat: 'coffee', name: 'Хатімокко', desc: 'Авторська кава • S | M | L', weight: 'S | M | L', price: '90 | 100 | 120 ₴' },
-      { cat: 'coffee', name: 'Тропікано', desc: 'Авторська кава • S | M | L', weight: 'S | M | L', price: '60 | 65 | 85 ₴' },
+      { cat: 'coffee', name: 'Ваніла карамель лате', desc: 'Авторська кава • M | L | XL', weight: 'M | L | XL', price: '65 | 75 | 90 ₴' },
+      { cat: 'coffee', name: 'Хатімокко', desc: 'Авторська кава • M | L | XL', weight: 'M | L | XL', price: '90 | 100 | 120 ₴' },
+      { cat: 'coffee', name: 'Тропікано', desc: 'Авторська кава • M | L | XL', weight: 'M | L | XL', price: '60 | 65 | 85 ₴' },
 
-      { cat: 'coffee', name: 'Какао', desc: 'Не кава • S | M | L', weight: 'S | M | L', price: '55 | 65 | 75 ₴' },
-      { cat: 'coffee', name: 'Шоколад', desc: 'Не кава • S | M | L', weight: 'S | M | L', price: '65 | 75 | 95 ₴' },
-      { cat: 'coffee', name: 'Дитячий шейк', desc: 'Не кава • S | M | L', weight: 'S | M | L', price: '50 | 55 | 60 ₴' },
-      { cat: 'coffee', name: 'Матча з молоком', desc: 'Не кава • S | M | L', weight: 'S | M | L', price: '55 | 60 | 65 ₴' },
-      { cat: 'coffee', name: 'Матча без молока', desc: 'Не кава • S | M | L', weight: 'S | M | L', price: '50 | 55 | 60 ₴' },
-      { cat: 'coffee', name: 'Чай натуральний', desc: 'Не кава • S | M | L', weight: 'S | M | L', price: '70 | 80 | 100 ₴' },
-      { cat: 'coffee', name: 'Чай заварний', desc: 'Чорний, зелений, червоний, трав’яний • S | M | L', weight: 'S | M | L', price: '40 | 50 | 70 ₴' },
+      { cat: 'coffee', name: 'Какао', desc: 'Не кава • M | L | XL', weight: 'M | L | XL', price: '55 | 65 | 75 ₴' },
+      { cat: 'coffee', name: 'Шоколад', desc: 'Не кава • M | L | XL', weight: 'M | L | XL', price: '65 | 75 | 95 ₴' },
+      { cat: 'coffee', name: 'Дитячий шейк', desc: 'Не кава • M | L | XL', weight: 'M | L | XL', price: '50 | 55 | 60 ₴' },
+      { cat: 'coffee', name: 'Матча з молоком', desc: 'Не кава • M | L | XL', weight: 'M | L | XL', price: '55 | 60 | 65 ₴' },
+      { cat: 'coffee', name: 'Матча без молока', desc: 'Не кава • M | L | XL', weight: 'M | L | XL', price: '50 | 55 | 60 ₴' },
+      { cat: 'coffee', name: 'Чай натуральний', desc: 'Не кава • M | L | XL', weight: 'M | L | XL', price: '70 | 80 | 100 ₴' },
+      { cat: 'coffee', name: 'Чай заварний', desc: 'Чорний, зелений, червоний, трав’яний • M | L | XL', weight: 'M | L | XL', price: '40 | 50 | 70 ₴' },
 
       { cat: 'coffee', name: 'Добавка: Лимон', desc: 'До напоїв', weight: 'Добавка', price: '5 ₴' },
       { cat: 'coffee', name: 'Добавка: Молоко', desc: 'До напоїв', weight: 'Добавка', price: '5 ₴' },
@@ -1360,7 +1397,10 @@
 
     function renderPizzaCards(query = '') {
       const filteredPizza = pizzaMenu.filter(p =>
-        !query || p.name.toLowerCase().includes(query) || p.desc.toLowerCase().includes(query)
+        !query ||
+        p.name.toLowerCase().includes(query) ||
+        p.uaName.toLowerCase().includes(query) ||
+        p.desc.toLowerCase().includes(query)
       );
 
       if (!filteredPizza.length) {
@@ -1372,13 +1412,15 @@
         const animClass = i % 2 === 0 ? 'anim-left' : 'anim-right';
         const delay = Math.min(i, 6) * 0.045;
         const safeName = escapeHtml(p.name);
+        const safeUaName = escapeHtml(p.uaName);
+        const safeSize = escapeHtml(p.size);
         const safeDesc = escapeHtml(p.desc);
         const safePrice = escapeHtml(p.price);
         const safePath = escapeHtml(safeImagePath(p.photo));
         return `
           <article class="pizza-item-card ${animClass}" style="animation-delay:${delay}s">
             <div class="photo-slot" data-pizza-slot="${i}">
-              <img alt="Піца ${safeName}" />
+              <img alt="Піца ${safeName} ${safeUaName}" />
               <div class="slot-placeholder">
                 <strong>Фото для «${safeName}»</strong>
                 Покладіть фото у папку:
@@ -1388,6 +1430,8 @@
 
             <div class="pizza-card-body">
               <h3 class="pizza-card-name">${safeName}</h3>
+              <div class="pizza-card-ua">${safeUaName}</div>
+              <span class="pizza-card-size">${safeSize}</span>
               <p class="pizza-card-desc">${safeDesc}</p>
             </div>
 
