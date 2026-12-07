@@ -4,20 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="referrer" content="no-referrer" />
-  <title>MICHELLE coffee &amp; bakery &amp; food • hey Emily pizza — Малин</title>
-
-  <!-- SEO для Google -->
-  <meta name="description" content="MICHELLE coffee &amp; bakery &amp; food та hey Emily pizza у Малині. Кава, сніданки, бургери, круасани, пасти, салати та піца 30 см. Заклади: вул. Паркова, 3а, Грушевського, пл. Соборна." />
-  <meta name="keywords" content="MICHELLE Малин, Мішель Малин, hey Emily pizza Малин, кав'ярня Малин, піца Малин, сніданки Малин, бургери Малин, Паркова 3а Малин" />
-
-  <!-- Превью для Telegram та соцмереж (Open Graph) -->
-  <meta property="og:type" content="website" />
-  <meta property="og:locale" content="uk_UA" />
-  <meta property="og:site_name" content="MICHELLE • coffee &amp; bakery &amp; food" />
-  <meta property="og:title" content="MICHELLE coffee &amp; bakery &amp; food • hey Emily pizza — Малин" />
-  <meta property="og:description" content="Кава, сніданки, бургери, круасани, пасти, салати та піца 30 см у Малині. Локації на вул. Парковій, 3а, Грушевського та пл. Соборній." />
-  <meta property="og:url" content="https://michelle.com.ua/" />
-  <meta property="og:image" content="https://michelle.com.ua/img/hey-emily-pizza-logo.png" />
+  <title>MICHELLE • coffee &amp; bakery &amp; food — Малин</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -32,9 +19,10 @@
       --bg-soft: #2F241E;
       --bg-footer: #120E0B;
       --bg-header: rgba(23, 18, 15, 0.94);
-      --hero-overlay: linear-gradient(180deg, rgba(23, 18, 15, 0.72) 0%, rgba(23, 18, 15, 0.52) 50%, rgba(23, 18, 15, 0.92) 100%);
+      --hero-bg: radial-gradient(circle at 80% 20%, rgba(109, 122, 88, 0.12), transparent 45%), linear-gradient(180deg, #1F1814 0%, #17120F 100%);
       --slot-bg: linear-gradient(135deg, #2A201A 0%, #1D1511 100%);
       --slot-code-bg: rgba(23, 18, 15, 0.85);
+      --price-bg: #17120F;
       --text-main: #EFE5D8;
       --text-muted: #B8A796;
       --text-dim: #8A7969;
@@ -47,6 +35,7 @@
       --accent: #C68E5E;
       --border: rgba(214, 184, 152, 0.16);
       --border-strong: rgba(214, 184, 152, 0.32);
+      --row-dash: rgba(214, 184, 152, 0.1);
       --modal-backdrop: rgba(8, 6, 5, 0.8);
       --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
       --shadow-hover: 0 18px 40px rgba(0, 0, 0, 0.48);
@@ -59,9 +48,10 @@
       --bg-soft: #F1ECE4;
       --bg-footer: #EAE2D6;
       --bg-header: rgba(250, 248, 245, 0.94);
-      --hero-overlay: linear-gradient(180deg, rgba(250, 248, 245, 0.82) 0%, rgba(250, 248, 245, 0.65) 55%, rgba(250, 248, 245, 0.94) 100%);
+      --hero-bg: linear-gradient(180deg, #F4EFE7 0%, #FAF8F5 100%);
       --slot-bg: linear-gradient(135deg, #EDE5D8 0%, #DFD5C5 100%);
       --slot-code-bg: rgba(255, 255, 255, 0.85);
+      --price-bg: #FAF5F0;
       --text-main: #2C221E;
       --text-muted: #6E5D54;
       --text-dim: #96867D;
@@ -74,6 +64,7 @@
       --accent: #8C5E45;
       --border: #E5DDD1;
       --border-strong: #D5C9B8;
+      --row-dash: #E5DDD1;
       --modal-backdrop: rgba(44, 34, 30, 0.55);
       --shadow: 0 10px 28px rgba(44, 34, 30, 0.07);
       --shadow-hover: 0 16px 36px rgba(44, 34, 30, 0.13);
@@ -122,53 +113,57 @@
     }
 
     @keyframes slideFromLeft {
-      from { opacity: 0; transform: translate3d(-24px, 0, 0); }
+      from { opacity: 0; transform: translate3d(-34px, 0, 0); }
       to { opacity: 1; transform: translate3d(0, 0, 0); }
     }
 
     @keyframes slideFromRight {
-      from { opacity: 0; transform: translate3d(24px, 0, 0); }
-      to { opacity: 1; transform: translate3d(0, 0, 0); }
-    }
-
-    @keyframes slideFromBottom {
-      from { opacity: 0; transform: translate3d(0, 18px, 0); }
+      from { opacity: 0; transform: translate3d(34px, 0, 0); }
       to { opacity: 1; transform: translate3d(0, 0, 0); }
     }
 
     @keyframes slideFromTop {
-      from { opacity: 0; transform: translate3d(0, -16px, 0); }
+      from { opacity: 0; transform: translate3d(0, -18px, 0); }
       to { opacity: 1; transform: translate3d(0, 0, 0); }
     }
 
     @keyframes modalAppear {
-      from { opacity: 0; transform: translate3d(0, 16px, 0) scale(0.96); }
+      from { opacity: 0; transform: translate3d(0, 18px, 0) scale(0.96); }
       to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
     }
 
-    .header-enter { animation: slideFromTop 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
-    .hero-anim-left { animation: slideFromLeft 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; }
-    .hero-anim-up { animation: slideFromBottom 0.75s cubic-bezier(0.22, 1, 0.36, 1) both; }
-    .hero-anim-right { animation: slideFromRight 0.78s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .header-enter {
+      animation: slideFromTop 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .hero-left-enter {
+      animation: slideFromLeft 0.78s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+      will-change: transform, opacity;
+    }
+
+    .hero-right-enter {
+      animation: slideFromRight 0.82s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
+      will-change: transform, opacity;
+    }
 
     .reveal {
       opacity: 0;
-      transform: translate3d(0, 22px, 0);
-      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translate3d(0, 26px, 0);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
       will-change: transform, opacity;
     }
 
     .reveal-left {
       opacity: 0;
-      transform: translate3d(-24px, 0, 0);
-      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translate3d(-32px, 0, 0);
+      transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1), transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
       will-change: transform, opacity;
     }
 
     .reveal-right {
       opacity: 0;
-      transform: translate3d(24px, 0, 0);
-      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translate3d(32px, 0, 0);
+      transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1), transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
       will-change: transform, opacity;
     }
 
@@ -186,10 +181,7 @@
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
       }
-      .reveal, .reveal-left, .reveal-right {
-        opacity: 1 !important;
-        transform: none !important;
-      }
+      .reveal, .reveal-left, .reveal-right { opacity: 1; transform: none; }
       .page-curtain { display: none; }
     }
 
@@ -267,10 +259,8 @@
       transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .nav a:hover,
-    .nav a.active { color: var(--accent); }
-    .nav a:hover::after,
-    .nav a.active::after { width: 100%; }
+    .nav a:hover { color: var(--accent); }
+    .nav a:hover::after { width: 100%; }
 
     .header-btns {
       display: flex;
@@ -358,148 +348,71 @@
     }
 
     .hero {
-      position: relative;
-      min-height: 78vh;
-      display: flex;
+      padding: 64px 0 56px;
+      background: var(--hero-bg);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 40px;
       align-items: center;
-      justify-content: center;
-      text-align: center;
-      overflow: hidden;
-      background: var(--slot-bg);
     }
 
-    .hero-bg-photo {
-      position: absolute;
-      inset: 0;
-      z-index: 0;
-      display: flex;
+    .pill {
+      display: inline-flex;
       align-items: center;
-      justify-content: center;
-      padding: 24px;
-    }
-
-    .hero-bg-photo img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: none;
-      animation: heroZoom 16s ease-in-out infinite alternate;
-    }
-
-    @keyframes heroZoom {
-      from { transform: scale(1); }
-      to { transform: scale(1.05); }
-    }
-
-    .hero-bg-photo.has-photo img { display: block; }
-    .hero-bg-photo.has-photo .hero-slot-hint { display: none; }
-
-    .hero-slot-hint {
-      position: relative;
-      z-index: 1;
-      background: var(--bg-card);
-      border: 1px dashed var(--border-strong);
-      border-radius: 16px;
-      padding: 14px 18px;
-      max-width: 360px;
-      font-size: 0.8rem;
-      color: var(--text-muted);
-    }
-
-    .hero-overlay {
-      position: absolute;
-      inset: 0;
-      background: var(--hero-overlay);
-      z-index: 1;
-      pointer-events: none;
-    }
-
-    .hero-content {
-      position: relative;
-      z-index: 2;
-      max-width: 780px;
-      padding: 48px 0;
-    }
-
-    .hero-eyebrow {
+      gap: 8px;
+      background: var(--pill-bg);
+      color: var(--pill-text);
+      border: 1px solid var(--pill-border);
+      padding: 6px 15px;
+      border-radius: 999px;
       font-size: 0.78rem;
-      letter-spacing: 0.25em;
-      text-transform: uppercase;
-      color: var(--accent);
       font-weight: 600;
-      margin-bottom: 12px;
-      animation-delay: 0.05s;
+      letter-spacing: 0.05em;
+      margin-bottom: 16px;
     }
 
-    .hero-title {
-      font-size: clamp(2.8rem, 6.2vw, 4.9rem);
-      line-height: 1.06;
-      letter-spacing: 0.04em;
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.5vw, 3.8rem);
+      line-height: 1.12;
       color: var(--text-main);
-      margin-bottom: 8px;
-      animation-delay: 0.12s;
+      margin-bottom: 16px;
     }
 
-    .hero-subbrand {
-      font-family: 'Cormorant Garamond', serif;
-      font-style: italic;
-      font-size: clamp(1.25rem, 2.4vw, 1.75rem);
-      color: var(--accent);
-      margin-bottom: 18px;
-      animation-delay: 0.18s;
-    }
-
-    .hero-desc {
-      font-size: clamp(0.96rem, 1.5vw, 1.1rem);
+    .hero p {
       color: var(--text-muted);
-      max-width: 600px;
-      margin: 0 auto 28px;
-      animation-delay: 0.24s;
+      font-size: 1rem;
+      max-width: 580px;
+      margin-bottom: 26px;
     }
 
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
-      justify-content: center;
-      gap: 12px;
-      animation-delay: 0.3s;
+      gap: 10px;
     }
 
-    .section { padding: 72px 0; }
-    .section-alt { background: var(--bg-section); }
-
-    .section-header {
-      text-align: center;
-      max-width: 680px;
-      margin: 0 auto 44px;
+    .hero-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 14px;
+      box-shadow: var(--shadow);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
     }
 
-    .section-eyebrow {
-      font-size: 0.76rem;
-      text-transform: uppercase;
-      letter-spacing: 0.2em;
-      color: var(--accent);
-      font-weight: 600;
-      margin-bottom: 8px;
-    }
-
-    .section-title {
-      font-size: clamp(2.1rem, 4vw, 3.2rem);
-      color: var(--text-main);
-      margin-bottom: 10px;
-      line-height: 1.15;
-    }
-
-    .section-desc {
-      color: var(--text-muted);
-      font-size: 0.96rem;
+    .hero-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
     }
 
     .photo-slot {
       position: relative;
       width: 100%;
+      height: 330px;
       border-radius: 16px;
       overflow: hidden;
       background: var(--slot-bg);
@@ -509,7 +422,7 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 16px;
+      padding: 18px;
     }
 
     .photo-slot.has-photo {
@@ -526,15 +439,15 @@
       object-fit: cover;
       z-index: 2;
       display: none;
-      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .photo-slot.has-photo img { display: block; }
-    .photo-slot:hover img { transform: scale(1.04); }
+    .photo-slot:hover img { transform: scale(1.05); }
 
     .slot-placeholder {
       color: var(--text-muted);
-      font-size: 0.82rem;
+      font-size: 0.86rem;
       z-index: 1;
     }
 
@@ -544,169 +457,286 @@
       display: block;
       color: var(--text-main);
       margin-bottom: 4px;
-      font-size: 0.92rem;
+      font-size: 0.94rem;
     }
 
     .slot-code {
       display: inline-block;
-      margin-top: 6px;
+      margin-top: 8px;
       background: var(--slot-code-bg);
       border: 1px solid var(--border);
-      padding: 2px 7px;
+      padding: 3px 10px;
       border-radius: 6px;
       font-family: monospace;
-      font-size: 0.72rem;
+      font-size: 0.78rem;
       color: var(--accent);
-      word-break: break-all;
     }
 
-    .locations-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
+    .section { padding: 72px 0; }
+
+    .section-header {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 38px;
     }
 
-    .location-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      box-shadow: var(--shadow);
-      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
-    }
-
-    .location-card:hover {
-      transform: translateY(-6px);
-      border-color: var(--border-strong);
-      box-shadow: var(--shadow-hover);
-    }
-
-    .location-card .photo-slot {
-      height: 210px;
-      border-radius: 0;
-      border: none;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .location-body { padding: 20px; }
-
-    .location-badge {
-      display: inline-block;
-      font-size: 0.74rem;
+    .section-eyebrow {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--accent);
       font-weight: 600;
-      color: var(--pill-text);
-      background: var(--pill-bg);
-      border: 1px solid var(--pill-border);
-      padding: 3px 10px;
-      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-size: clamp(1.9rem, 3.6vw, 2.9rem);
+      color: var(--text-main);
       margin-bottom: 10px;
     }
 
-    .location-title {
+    .section-desc {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+    }
+
+    .location-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+
+    .loc-tab {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px 18px;
+      text-align: left;
+      cursor: pointer;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+      font-family: inherit;
+    }
+
+    .loc-tab:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow);
+    }
+
+    .loc-tab:active { transform: scale(0.98); }
+
+    .loc-tab.active {
+      background: var(--bg-soft);
+      border: 1.5px solid var(--olive);
+      box-shadow: var(--shadow);
+    }
+
+    .loc-tab-num {
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .loc-tab-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--text-main);
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .loc-tab-addr {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .venue-showcase {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    .venue-showcase.switching {
+      opacity: 0;
+      transform: translate3d(0, 8px, 0);
+    }
+
+    .venue-top {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 26px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+      align-items: start;
+    }
+
+    .venue-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--pill-bg);
+      color: var(--pill-text);
+      border: 1px solid var(--pill-border);
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .venue-title {
+      font-size: 2rem;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+
+    .venue-note {
+      color: var(--accent);
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+      font-weight: 500;
+    }
+
+    .venue-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .schedule-box {
+      background: var(--bg-main);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 18px;
+    }
+
+    .schedule-title {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .schedule-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.86rem;
+      padding: 6px 0;
+      border-bottom: 1px dashed var(--row-dash);
+      color: var(--text-muted);
+    }
+
+    .schedule-row:last-child { border-bottom: none; }
+
+    .schedule-row strong {
+      color: var(--text-main);
+      font-weight: 500;
+      text-align: right;
+    }
+
+    .venue-gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .venue-gallery .photo-slot {
+      height: 230px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .venue-gallery .photo-slot:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow);
+    }
+
+    .contacts-section {
+      background: var(--bg-section);
+      border-top: 1px solid var(--border);
+    }
+
+    .delivery-note {
+      max-width: 820px;
+      margin: 0 auto 28px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      padding: 16px 20px;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .delivery-note strong { color: var(--text-main); }
+
+    .cards-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .info-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: var(--shadow);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease, border-color 0.32s ease;
+    }
+
+    .info-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--border-strong);
+    }
+
+    .info-card h3 {
       font-size: 1.5rem;
       color: var(--text-main);
       margin-bottom: 6px;
     }
 
-    .location-address {
-      font-size: 0.88rem;
+    .info-card p {
+      font-size: 0.89rem;
       color: var(--text-muted);
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
-    .location-note {
-      font-size: 0.85rem;
-      color: var(--text-dim);
-      margin-bottom: 16px;
+    .mini-schedule {
+      background: var(--bg-main);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      line-height: 1.5;
     }
 
-    .location-actions {
+    .info-card-btns {
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
       gap: 8px;
     }
-
-    .location-actions .btn {
-      min-height: 38px;
-      padding: 7px 14px;
-      font-size: 0.82rem;
-    }
-
-    .contacts-grid {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 28px;
-      align-items: start;
-    }
-
-    .hours-card,
-    .phones-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 24px;
-      box-shadow: var(--shadow);
-      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
-    }
-
-    .hours-card:hover,
-    .phones-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--border-strong);
-    }
-
-    .hours-card h3,
-    .phones-card h3 {
-      font-size: 1.65rem;
-      margin-bottom: 14px;
-      color: var(--text-main);
-    }
-
-    .hours-table {
-      width: 100%;
-      border-collapse: collapse;
-    }
-
-    .hours-table th,
-    .hours-table td {
-      padding: 10px 8px;
-      text-align: left;
-      border-bottom: 1px solid var(--border);
-      font-size: 0.88rem;
-    }
-
-    .hours-table th {
-      color: var(--text-muted);
-      font-weight: 600;
-    }
-
-    .hours-table td { color: var(--text-main); }
-    .hours-table tr:last-child td { border-bottom: none; }
-
-    .phone-item {
-      padding: 14px 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .phone-item:last-of-type { border-bottom: none; }
-
-    .phone-label {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      margin-bottom: 3px;
-    }
-
-    .phone-link {
-      font-size: 1.12rem;
-      font-weight: 600;
-      color: var(--accent);
-      text-decoration: none;
-    }
-
-    .phone-link:hover { text-decoration: underline; }
 
     .footer {
       background: var(--bg-footer);
@@ -802,6 +832,12 @@
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 15px 16px;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .map-item:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
     }
 
     .map-item-title {
@@ -823,8 +859,14 @@
     }
 
     @media (max-width: 920px) {
-      .locations-grid { grid-template-columns: 1fr; }
-      .contacts-grid { grid-template-columns: 1fr; }
+      .hero-grid,
+      .location-tabs,
+      .venue-top,
+      .cards-3 {
+        grid-template-columns: 1fr;
+      }
+
+      .venue-gallery { grid-template-columns: repeat(2, 1fr); }
       .nav { display: none; }
 
       .nav.open {
@@ -863,14 +905,35 @@
       .header-btns { gap: 6px; }
       .theme-btn { padding: 7px 10px; font-size: 0.78rem; }
       .header-btns .btn-olive { padding: 8px 13px; font-size: 0.8rem; min-height: 38px; }
-      .hero { min-height: 68vh; }
-      .hero-content { padding: 36px 0; }
-      .hero-actions { flex-direction: column; width: 100%; max-width: 320px; margin: 0 auto; }
+      .hero { padding: 36px 0 42px; }
+      .hero-grid { gap: 24px; }
+      .hero-actions { flex-direction: column; }
       .hero-actions .btn { width: 100%; }
+      .photo-slot { height: 230px; }
       .section { padding: 52px 0; }
-      .location-card .photo-slot { height: 190px; }
-      .hours-card, .phones-card { padding: 20px 16px; }
-      .hours-table th, .hours-table td { padding: 8px 5px; font-size: 0.8rem; }
+      .section-header { margin-bottom: 26px; }
+      .venue-showcase { padding: 20px 16px; border-radius: 18px; }
+      .venue-title { font-size: 1.65rem; }
+      .venue-actions { flex-direction: column; }
+      .venue-actions .btn { width: 100%; }
+
+      .venue-gallery {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        gap: 12px;
+        padding-bottom: 6px;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .venue-gallery::-webkit-scrollbar { display: none; }
+
+      .venue-gallery .photo-slot {
+        flex: 0 0 84%;
+        height: 210px;
+        scroll-snap-align: start;
+      }
+
       .map-item-actions { flex-direction: column; }
       .map-item-actions .btn { width: 100%; }
     }
@@ -904,105 +967,83 @@
   </header>
 
   <section class="hero" id="top">
-    <div class="hero-bg-photo" id="heroPhotoSlot">
-      <img id="heroPhotoImg" alt="MICHELLE coffee & bakery & food" />
-      <div class="hero-slot-hint">
-        <strong>Фото головного банера</strong>
-        <span class="slot-code">img/hero.jpg</span>
-      </div>
-    </div>
-    <div class="hero-overlay"></div>
-
-    <div class="container hero-content">
-      <div class="hero-eyebrow hero-anim-left">Малин • Три локації у місті</div>
-      <h1 class="hero-title hero-anim-up">MICHELLE</h1>
-      <div class="hero-subbrand hero-anim-up">coffee &amp; bakery &amp; food • hey Emily pizza</div>
-      <p class="hero-desc hero-anim-up">
-        Свіжа кава, сніданки, бургери, круасани, пасти, салати та піца hey Emily pizza.
-        Приготування з-під ножа на вул. Парковій, 3а та доставка по місту.
-      </p>
-      <div class="hero-actions hero-anim-right">
-        <a href="menu.html" data-smooth-nav class="btn btn-olive">Відкрити меню</a>
-        <button type="button" class="btn btn-dark" id="heroMapBtn">Знайти на карті</button>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section-alt" id="locations">
-    <div class="container">
-      <div class="section-header reveal">
-        <div class="section-eyebrow">Малин • Житомирська область</div>
-        <h2 class="section-title">Наші заклади</h2>
-        <p class="section-desc">
-          Замовлення готуються на <strong>MICHELLE на Парковій</strong> з доставкою на <strong>Грушевського</strong>, <strong>пл. Соборну</strong> та по місту.
+    <div class="container hero-grid">
+      <div class="hero-left-enter">
+        <div class="pill">MICHELLE coffee &amp; bakery &amp; food • Малин</div>
+        <h1>Тепло смачної кави, сніданків та випічки</h1>
+        <p>
+          Три затишні локації у Малині: на Парковій — приготування з-під ножа та доставка по закладах і місту, на Грушевського та пл. Соборній — доставка з Паркової.
         </p>
-      </div>
-
-      <div class="locations-grid" id="locationsGrid"></div>
-    </div>
-  </section>
-
-  <section class="section" id="contacts">
-    <div class="container">
-      <div class="section-header reveal">
-        <div class="section-eyebrow">Контакти та графік</div>
-        <h2 class="section-title">Графік роботи та замовлення</h2>
-        <p class="section-desc">
-          Оберіть зручний час та телефон для замовлення або уточнення деталей.
-        </p>
-      </div>
-
-      <div class="contacts-grid">
-        <div class="hours-card reveal-left">
-          <h3>Графік роботи локацій</h3>
-          <table class="hours-table">
-            <thead>
-              <tr>
-                <th>Локація</th>
-                <th>Пн–Пт</th>
-                <th>Сб–Нд</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Паркова, 3а</strong></td>
-                <td>08:00 – 21:00</td>
-                <td>09:00 – 21:00</td>
-              </tr>
-              <tr>
-                <td><strong>Грушевського, 27/2</strong></td>
-                <td>08:00 – 20:00</td>
-                <td>09:00 – 20:00</td>
-              </tr>
-              <tr>
-                <td><strong>пл. Соборна</strong></td>
-                <td>08:00 – 20:00</td>
-                <td>09:00 – 20:00</td>
-              </tr>
-            </tbody>
-          </table>
+        <div class="hero-actions">
+          <a href="menu.html" data-smooth-nav class="btn btn-olive">Переглянути меню</a>
+          <button type="button" class="btn btn-dark" id="heroMapBtn">Знайти на карті (3 локації)</button>
         </div>
+      </div>
 
-        <div class="phones-card reveal-right">
-          <h3>Телефони для замовлень</h3>
-          <div class="phone-item">
-            <div class="phone-label">Доставка піци hey Emily pizza та кухні</div>
-            <a href="tel:+380774727700" class="phone-link">+38 (077) 472 77 00</a>
-          </div>
-          <div class="phone-item">
-            <div class="phone-label">Додатковий номер замовлень</div>
-            <a href="tel:+380734727700" class="phone-link">+38 (073) 472 77 00</a>
-          </div>
-          <div class="phone-item">
-            <div class="phone-label">Контакт власниця Якимович Ольга</div>
-            <a href="tel:+380634047600" class="phone-link">0634047600</a>
+      <div class="hero-card hero-right-enter">
+        <div class="photo-slot" id="heroPhotoSlot">
+          <img id="heroMainImg" alt="MICHELLE coffee & bakery & food" />
+          <div class="slot-placeholder">
+            <strong>Головне фото MICHELLE</strong>
+            Покладіть фото у папку поруч із сайтом:
+            <span class="slot-code">img/hero-main.jpg</span>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <footer class="footer">
+  <section class="section" id="locations">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-eyebrow">Локації мережі</div>
+        <h2 class="section-title">Оберіть заклад MICHELLE</h2>
+        <p class="section-desc">
+          Перемикайтеся між локаціями у Малині, щоб переглянути фото, графік роботи та маршрут.
+        </p>
+      </div>
+
+      <div class="location-tabs" id="locationTabs">
+        <button type="button" class="loc-tab active reveal-left" style="transition-delay:0.05s" data-loc="0">
+          <span class="loc-tab-num">Заклад 01 • Кав'ярня з кухнею</span>
+          <span class="loc-tab-name">MICHELLE на Парковій</span>
+          <span class="loc-tab-addr">В зимовий період 08.00–21.00</span>
+        </button>
+
+        <button type="button" class="loc-tab reveal" style="transition-delay:0.14s" data-loc="1">
+          <span class="loc-tab-num">Заклад 02 • Кав'ярня</span>
+          <span class="loc-tab-name">MICHELLE на Грушевського</span>
+          <span class="loc-tab-addr">Всі дні з 08.00–22.00</span>
+        </button>
+
+        <button type="button" class="loc-tab reveal-right" style="transition-delay:0.22s" data-loc="2">
+          <span class="loc-tab-num">Заклад 03 • Кав'ярня</span>
+          <span class="loc-tab-name">MICHELLE На пл.Соборній</span>
+          <span class="loc-tab-addr">Щодня 07.30–21.00</span>
+        </button>
+      </div>
+
+      <div class="venue-showcase reveal" id="venueShowcase"></div>
+    </div>
+  </section>
+
+  <section class="section contacts-section" id="contacts">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-eyebrow">Графік роботи та доставка</div>
+        <h2 class="section-title">Графік роботи</h2>
+        <p class="section-desc">Актуальні години роботи наших закладів у Малині.</p>
+      </div>
+
+      <div class="delivery-note reveal">
+        <strong>Доставка по місту та закладах:</strong> замовлення готуються на Парковій і доставляються на Грушевського, пл. Соборну та по Малину.
+      </div>
+
+      <div class="cards-3" id="allContactsGrid"></div>
+    </div>
+  </section>
+
+  <footer class="footer reveal">
     <div class="container">
       <div class="owner-sign">
         <strong>Якимович Ольга</strong> — Власниця закладів MICHELLE та hey Emily pizza • <strong>0634047600</strong>
@@ -1114,80 +1155,202 @@
     });
 
     bindSafeImage(
-      document.getElementById('heroPhotoImg'),
+      document.getElementById('heroMainImg'),
       document.getElementById('heroPhotoSlot'),
-      'img/hero.jpg'
+      'img/hero-main.jpg'
     );
 
     const venues = [
       {
-        badge: 'Основна кухня та кав’ярня',
+        id: 0,
         name: 'MICHELLE на Парковій',
-        address: 'вул. Паркова, 3а, Малин, Житомирська область, 11601',
-        note: 'Приготування з-під ножа, доставка по закладах і місту.',
-        photo: 'img/location-parkova.jpg',
-        mapUrl: "https://www.google.com/maps/search/?api=1&query=%D0%9A%D0%B0%D0%B2%27%D1%8F%D1%80%D0%BD%D1%8F+MICHELLE,+%D0%B2%D1%83%D0%BB%D0%B8%D1%86%D1%8F+%D0%9F%D0%B0%D1%80%D0%BA%D0%BE%D0%B2%D0%B0,+3%D0%B0,+%D0%9C%D0%B0%D0%BB%D0%B8%D0%BD,+%D0%96%D0%B8%D1%82%D0%BE%D0%BC%D0%B8%D1%80%D1%81%D1%8C%D0%BA%D0%B0+%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C,+11601"
+        kitchenStatus: 'Приготування з-під ножа, доставка по закладах і місту.',
+        badge: "☕ Кав'ярня з кухнею",
+        desc: 'Готуємо свіжі сніданки, бургери, пасти та салати на місці і відправляємо замовлення по закладах та місту.',
+        scheduleText: 'В зимовий період 08.00–21.00',
+        mapUrl: "https://www.google.com/maps/search/?api=1&query=%D0%9A%D0%B0%D0%B2%27%D1%8F%D1%80%D0%BD%D1%8F+MICHELLE,+%D0%B2%D1%83%D0%BB%D0%B8%D1%86%D1%8F+%D0%9F%D0%B0%D1%80%D0%BA%D0%BE%D0%B2%D0%B0,+3%D0%B0,+%D0%9C%D0%B0%D0%BB%D0%B8%D0%BD,+%D0%96%D0%B8%D1%82%D0%BE%D0%BC%D0%B8%D1%80%D1%81%D1%8C%D0%BA%D0%B0+%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C,+11601",
+        schedule: [
+          ['Зимовий період', '08.00–21.00'],
+          ['Подача', 'На місці та на виніс'],
+          ['Доставка', 'По закладах і місту']
+        ],
+        photos: [
+          { src: 'img/parkova-1.jpg', label: 'MICHELLE на Парковій — фото 1' },
+          { src: 'img/parkova-2.jpg', label: 'MICHELLE на Парковій — фото 2' },
+          { src: 'img/parkova-3.jpg', label: 'MICHELLE на Парковій — фото 3' }
+        ]
       },
       {
-        badge: 'Доставка з Паркової',
+        id: 1,
         name: 'MICHELLE на Грушевського',
-        address: 'вул. Грушевського, 27/2, Малин, Житомирська область, 11601',
-        note: 'Доставка з Паркової.',
-        photo: 'img/location-hrushevskoho.jpg',
-        mapUrl: "https://www.google.com/maps/search/?api=1&query=%D0%9A%D0%B0%D0%B2%27%D1%8F%D1%80%D0%BD%D1%8F+MICHELLE,+%D0%B2%D1%83%D0%BB%D0%B8%D1%86%D1%8F+%D0%93%D1%80%D1%83%D1%88%D0%B5%D0%B2%D1%81%D1%8C%D0%BA%D0%BE%D0%B3%D0%BE,+27/2,+%D0%9C%D0%B0%D0%BB%D0%B8%D0%BD,+%D0%96%D0%B8%D1%82%D0%BE%D0%BC%D0%B8%D1%80%D1%81%D1%8C%D0%BA%D0%B0+%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C,+11601"
+        kitchenStatus: 'Доставка з Паркової.',
+        badge: '🚚 Доставка з Паркової',
+        desc: 'Затишна локація з ароматною кавою, випічкою та улюбленими позиціями з меню.',
+        scheduleText: 'Всі дні з 08.00–22.00',
+        mapUrl: "https://www.google.com/maps/search/?api=1&query=%D0%9A%D0%B0%D0%B2%27%D1%8F%D1%80%D0%BD%D1%8F+MICHELLE,+%D0%B2%D1%83%D0%BB%D0%B8%D1%86%D1%8F+%D0%93%D1%80%D1%83%D1%88%D0%B5%D0%B2%D1%81%D1%8C%D0%BA%D0%BE%D0%B3%D0%BE,+27/2,+%D0%9C%D0%B0%D0%BB%D0%B8%D0%BD,+%D0%96%D0%B8%D1%82%D0%BE%D0%BC%D0%B8%D1%80%D1%81%D1%8C%D0%BA%D0%B0+%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C,+11601",
+        schedule: [
+          ['Всі дні', '08.00–22.00'],
+          ['Меню', 'Доставка з Паркової'],
+          ['Доставка по місту', 'Є']
+        ],
+        photos: [
+          { src: 'img/hrushevskoho-1.jpg', label: 'MICHELLE на Грушевського — фото 1' },
+          { src: 'img/hrushevskoho-2.jpg', label: 'MICHELLE на Грушевського — фото 2' },
+          { src: 'img/hrushevskoho-3.jpg', label: 'MICHELLE на Грушевського — фото 3' }
+        ]
       },
       {
-        badge: 'Доставка з Паркової',
+        id: 2,
         name: 'MICHELLE На пл.Соборній',
-        address: 'пл. Соборна, Малин, Житомирська область, 11600',
-        note: 'Доставка з Паркової.',
-        photo: 'img/location-soborna.jpg',
-        mapUrl: "https://www.google.com/maps/search/?api=1&query=%D0%9A%D0%B0%D0%B2%27%D1%8F%D1%80%D0%BD%D1%8F+MICHELLE,+%D0%BF%D0%BB%D0%BE%D1%89%D0%B0+%D0%A1%D0%BE%D0%B1%D0%BE%D1%80%D0%BD%D0%B0,+%D0%9C%D0%B0%D0%BB%D0%B8%D0%BD,+%D0%96%D0%B8%D1%82%D0%BE%D0%BC%D0%B8%D1%80%D1%81%D1%8C%D0%BA%D0%B0+%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C,+11600"
+        kitchenStatus: 'Доставка з Паркової.',
+        badge: '🚚 Доставка з Паркової',
+        desc: 'Ранкова кава, свіжі круасани та страви з доставкою з Паркової у центрі міста.',
+        scheduleText: '07.30–21.00',
+        mapUrl: "https://www.google.com/maps/search/?api=1&query=%D0%9A%D0%B0%D0%B2%27%D1%8F%D1%80%D0%BD%D1%8F+MICHELLE,+%D0%BF%D0%BB%D0%BE%D1%89%D0%B0+%D0%A1%D0%BE%D0%B1%D0%BE%D1%80%D0%BD%D0%B0,+%D0%9C%D0%B0%D0%BB%D0%B8%D0%BD,+%D0%96%D0%B8%D1%82%D0%BE%D0%BC%D0%B8%D1%80%D1%81%D1%8C%D0%BA%D0%B0+%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C,+11600",
+        schedule: [
+          ['Графік роботи', '07.30–21.00'],
+          ['Меню', 'Доставка з Паркової'],
+          ['Доставка по місту', 'Є']
+        ],
+        photos: [
+          { src: 'img/soborna-1.jpg', label: 'MICHELLE На пл.Соборній — фото 1' },
+          { src: 'img/soborna-2.jpg', label: 'MICHELLE На пл.Соборній — фото 2' },
+          { src: 'img/soborna-3.jpg', label: 'MICHELLE На пл.Соборній — фото 3' }
+        ]
       }
     ];
 
-    const locationsGrid = document.getElementById('locationsGrid');
-    locationsGrid.innerHTML = venues.map((v, i) => {
-      const safePath = escapeHtml(safeImagePath(v.photo));
+    const venueShowcase = document.getElementById('venueShowcase');
+    const locTabs = document.querySelectorAll('.loc-tab');
+
+    function populateVenueContent(index) {
+      const v = venues[index] || venues[0];
+      const safeMap = escapeHtml(safeMapsUrl(v.mapUrl));
+
+      venueShowcase.innerHTML = `
+        <div class="venue-top">
+          <div>
+            <div class="venue-badge">${escapeHtml(v.badge)}</div>
+            <h3 class="venue-title">${escapeHtml(v.name)}</h3>
+            <div class="venue-note">${escapeHtml(v.kitchenStatus)}</div>
+            <p style="color:var(--text-muted); font-size:0.93rem; max-width:600px;">${escapeHtml(v.desc)}</p>
+            <div class="venue-actions">
+              <a href="${safeMap}" target="_blank" rel="noopener noreferrer" class="btn btn-olive">Прокласти маршрут</a>
+              <a href="menu.html" data-smooth-nav class="btn btn-dark">Перейти до меню</a>
+            </div>
+          </div>
+
+          <div class="schedule-box">
+            <div class="schedule-title">Графік роботи</div>
+            ${v.schedule.map(([label, val]) => `
+              <div class="schedule-row">
+                <span>${escapeHtml(label)}</span>
+                <strong>${escapeHtml(val)}</strong>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="venue-gallery">
+          ${v.photos.map((p, idx) => `
+            <div class="photo-slot" data-venue-photo="${idx}">
+              <img alt="${escapeHtml(p.label)}" />
+              <div class="slot-placeholder">
+                <strong>${escapeHtml(p.label)}</strong>
+                Покладіть фото у папку:
+                <span class="slot-code">${escapeHtml(safeImagePath(p.src))}</span>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+
+      v.photos.forEach((p, idx) => {
+        const slotEl = venueShowcase.querySelector(`[data-venue-photo="${idx}"]`);
+        const imgEl = slotEl ? slotEl.querySelector('img') : null;
+        bindSafeImage(imgEl, slotEl, p.src);
+      });
+
+      venueShowcase.querySelectorAll('a[data-smooth-nav]').forEach(link => {
+        link.addEventListener('click', e => {
+          e.preventDefault();
+          curtain.classList.remove('hidden');
+          setTimeout(() => {
+            window.location.href = link.getAttribute('href');
+          }, 260);
+        });
+      });
+    }
+
+    function renderVenue(index, animate = false) {
+      if (!animate) {
+        populateVenueContent(index);
+        return;
+      }
+      venueShowcase.classList.add('switching');
+      setTimeout(() => {
+        populateVenueContent(index);
+        venueShowcase.classList.remove('switching');
+      }, 170);
+    }
+
+    locTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        if (tab.classList.contains('active')) return;
+        locTabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        renderVenue(Number(tab.dataset.loc), true);
+      });
+    });
+
+    renderVenue(0, false);
+
+    const allContactsGrid = document.getElementById('allContactsGrid');
+    const modalMapList = document.getElementById('modalMapList');
+    const dirClasses = ['reveal-left', 'reveal', 'reveal-right'];
+
+    allContactsGrid.innerHTML = venues.map((v, i) => {
+      const dirClass = dirClasses[i % 3];
+      const delay = i * 0.1;
       return `
-        <article class="location-card reveal" style="transition-delay:${i * 0.08}s">
-          <div class="photo-slot" data-venue-slot="${i}">
-            <img alt="${escapeHtml(v.name)}" />
-            <div class="slot-placeholder">
-              <strong>Фото для «${escapeHtml(v.name)}»</strong>
-              <span class="slot-code">${safePath}</span>
+        <div class="info-card ${dirClass}" style="transition-delay:${delay}s">
+          <div>
+            <h3>${escapeHtml(v.name)}</h3>
+            <p>${escapeHtml(v.kitchenStatus)}</p>
+            <div class="mini-schedule">
+              <strong>Графік роботи:</strong> ${escapeHtml(v.scheduleText)}
             </div>
           </div>
-          <div class="location-body">
-            <span class="location-badge">${escapeHtml(v.badge)}</span>
-            <h3 class="location-title">${escapeHtml(v.name)}</h3>
-            <p class="location-address">${escapeHtml(v.address)}</p>
-            <p class="location-note">${escapeHtml(v.note)}</p>
-            <div class="location-actions">
-              <a href="${escapeHtml(safeMapsUrl(v.mapUrl))}" target="_blank" rel="noopener noreferrer" class="btn btn-olive">Прокласти маршрут</a>
-              <a href="menu.html" data-smooth-nav class="btn btn-dark">Меню</a>
-            </div>
+          <div class="info-card-btns">
+            <a href="${escapeHtml(safeMapsUrl(v.mapUrl))}" target="_blank" rel="noopener noreferrer" class="btn btn-olive">Прокласти маршрут</a>
+            <button type="button" class="btn btn-dark" data-select-venue="${Number(v.id)}">Фото та картка закладу</button>
           </div>
-        </article>
+        </div>
       `;
     }).join('');
 
-    venues.forEach((v, i) => {
-      const slotEl = locationsGrid.querySelector(`[data-venue-slot="${i}"]`);
-      const imgEl = slotEl ? slotEl.querySelector('img') : null;
-      bindSafeImage(imgEl, slotEl, v.photo);
-    });
-
-    const modalMapList = document.getElementById('modalMapList');
     modalMapList.innerHTML = venues.map(v => `
       <div class="map-item">
         <div class="map-item-title">${escapeHtml(v.name)}</div>
-        <div class="map-item-addr">${escapeHtml(v.address)}</div>
+        <div class="map-item-addr">${escapeHtml(v.kitchenStatus)}</div>
         <div class="map-item-actions">
           <a href="${escapeHtml(safeMapsUrl(v.mapUrl))}" target="_blank" rel="noopener noreferrer" class="btn btn-olive">Прокласти маршрут</a>
         </div>
       </div>
     `).join('');
+
+    function selectVenueAndScroll(id) {
+      const numericId = Number(id);
+      if (!venues[numericId]) return;
+      locTabs.forEach(t => t.classList.toggle('active', Number(t.dataset.loc) === numericId));
+      renderVenue(numericId, true);
+      document.getElementById('locations').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    allContactsGrid.addEventListener('click', e => {
+      const btn = e.target.closest('[data-select-venue]');
+      if (btn) selectVenueAndScroll(btn.dataset.selectVenue);
+    });
 
     const mapModal = document.getElementById('mapModal');
     const openModal = () => mapModal.classList.add('open');
@@ -1208,20 +1371,21 @@
       link.addEventListener('click', () => mainNav.classList.remove('open'));
     });
 
-    const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
-    if ('IntersectionObserver' in window) {
-      const observer = new IntersectionObserver(entries => {
+    const revealObserver = new IntersectionObserver(
+      entries => {
         entries.forEach(entry => {
           if (entry.isIntersecting) {
             entry.target.classList.add('is-visible');
-            observer.unobserve(entry.target);
+            revealObserver.unobserve(entry.target);
           }
         });
-      }, { threshold: 0.12 });
-      revealEls.forEach(el => observer.observe(el));
-    } else {
-      revealEls.forEach(el => el.classList.add('is-visible'));
-    }
+      },
+      { threshold: 0.1, rootMargin: '0px 0px -30px 0px' }
+    );
+
+    document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => {
+      revealObserver.observe(el);
+    });
   </script>
 </body>
 </html>
