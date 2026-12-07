@@ -1118,6 +1118,9 @@
   <script>
     'use strict';
 
+    // Встав сюди посилання на опублікований CSV з Google Таблиці (формат .csv):
+    const MENU_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTQlCFullOiBJy9i3iEEZkD8cvoeP5wXKQ-hN8J1Ko_j83jnDR3ZpKnpaAPkUMPcHViBo4Achg25eJZ/pub?output=csv';
+
     const curtain = document.getElementById('pageCurtain');
     requestAnimationFrame(() => {
       requestAnimationFrame(() => curtain.classList.add('hidden'));
@@ -1177,6 +1180,12 @@
       imgEl.src = validSrc;
     }
 
+    function formatPrice(rawPrice) {
+      const str = String(rawPrice || '').trim();
+      if (!str) return '';
+      return str.includes('₴') ? str : `${str} ₴`;
+    }
+
     const htmlEl = document.documentElement;
     const themeToggleBtn = document.getElementById('themeToggleBtn');
     const themeIcon = document.getElementById('themeIcon');
@@ -1232,7 +1241,7 @@
       }
     ];
 
-    const pizzaMenu = [
+    let pizzaMenu = [
       {
         name: 'SALAMI',
         uaName: '(Салямі)',
@@ -1299,7 +1308,7 @@
       }
     ];
 
-    const menuItems = [
+    let menuItems = [
       { cat: 'coffee', name: 'Рістрето', desc: 'Кава • об’єм S', weight: 'S', price: '40 ₴' },
       { cat: 'coffee', name: 'Еспресо', desc: 'Кава • об’єм S', weight: 'S', price: '40 ₴' },
       { cat: 'coffee', name: 'Доппіо', desc: 'Кава • об’єм S', weight: 'S', price: '60 ₴' },
@@ -1379,6 +1388,135 @@
       { cat: 'snacks', name: 'Соуси', desc: 'На вибір: сирний, кисло-солодкий, часниковий, барбекю, тартар, кетчуп.', weight: '1 порція', price: '20 ₴' }
     ];
 
+    const defaultDishMeta = new Map(menuItems.map(item => [item.name.toLowerCase(), item]));
+
+    function parseCsvRows(csvText) {
+      const rows = [];
+      let row = [];
+      let field = '';
+      let inQuotes = false;
+
+      for (let i = 0; i < csvText.length; i++) {
+        const ch = csvText[i];
+        const next = csvText[i + 1];
+
+        if (ch === '"') {
+          if (inQuotes && next === '"') {
+            field += '"';
+            i++;
+          } else {
+            inQuotes = !inQuotes;
+          }
+        } else if (ch === ',' && !inQuotes) {
+          row.push(field.trim());
+          field = '';
+        } else if ((ch === '\n' || ch === '\r') && !inQuotes) {
+          if (ch === '\r' && next === '\n') i++;
+          row.push(field.trim());
+          if (row.some(cell => cell !== '')) rows.push(row);
+          row = [];
+          field = '';
+        } else {
+          field += ch;
+        }
+      }
+
+      if (field.length > 0 || row.length > 0) {
+        row.push(field.trim());
+        if (row.some(cell => cell !== '')) rows.push(row);
+      }
+
+      return rows;
+    }
+
+    function applyCsvMenu(csvText) {
+      const rows = parseCsvRows(csvText);
+      if (rows.length < 2) return false;
+
+      const headers = rows[0].map(h => h.replace(/^\uFEFF/, '').trim().toLowerCase());
+      const idx = name => headers.indexOf(name);
+
+      const iSection = idx('section');
+      const iTitle = idx('title');
+      const iSize = idx('size');
+      const iPrice = idx('price');
+      const iAvail = idx('available');
+
+      if (iSection === -1 || iTitle === -1 || iPrice === -1) return false;
+
+      const defaultPizzaMeta = {
+        'SALAMI': { uaName: '(Салямі)', desc: 'Томатна база, моцарела, салямі.', photo: 'img/salami.jpg' },
+        'MARGHARITA': { uaName: '(Маргарита)', desc: 'Томатна база, моцарела, базилік.', photo: 'img/margherita.jpg' },
+        'CAPRICCIOSA': { uaName: '(Капрічоза)', desc: 'Томатна база, моцарела, шинка, печериці, томати чері.', photo: 'img/capricciosa.jpg' },
+        '4 FORMAGGIO': { uaName: '(4 Сири)', desc: 'Вершкова база, моцарела, горгонзола, дорблю, пармезан.', photo: 'img/four-cheese.jpg' },
+        'PROSCIUTTO & FIG': { uaName: '(Прошуто та Інжир)', desc: 'Томатна база, моцарела, прошуто, інжирний конфітюр, рукола.', photo: 'img/prosciutto-fig.jpg' },
+        'MORTADELLA STRACCIATELLA': { uaName: '(Мортаделла та Страчателла)', desc: 'Вершкова база, моцарела, мортаделла, страчателла, фісташка.', photo: 'img/mortadella-stracciatella.jpg' },
+        'TRUFFLE MUSHROOM': { uaName: '(Трюфельна з Грибами)', desc: 'Вершкова база, моцарела, бри, гриби, печериці, пармезан.', photo: 'img/truffle-mushroom.jpg' },
+        'BURATTA & CRUDO': { uaName: '(Бурата та Крудо)', desc: 'Томатна база, моцарела, прошуто, чері, бурата, базилік.', photo: 'img/burrata-crudo.jpg' }
+      };
+
+      const loadedPizza = [];
+      const loadedItems = [];
+
+      for (let r = 1; r < rows.length; r++) {
+        const cols = rows[r];
+        const availVal = iAvail !== -1 ? String(cols[iAvail] || 'TRUE').trim().toLowerCase() : 'true';
+        if (availVal === 'false' || availVal === '0' || availVal === 'ні' || availVal === 'no') {
+          continue;
+        }
+
+        const section = String(cols[iSection] || '').trim().toLowerCase();
+        const rawTitle = String(cols[iTitle] || '').trim();
+        const size = iSize !== -1 ? String(cols[iSize] || '').trim() : '';
+        const price = formatPrice(cols[iPrice] || '');
+
+        if (!rawTitle || !section) continue;
+
+        if (section === 'pizza') {
+          const match = rawTitle.match(/^([^(]+?)\s*(\(.+\))?$/);
+          const cleanName = match ? match[1].trim() : rawTitle;
+          const parsedUa = match && match[2] ? match[2].trim() : '';
+          const meta = defaultPizzaMeta[cleanName.toUpperCase()] || {};
+
+          loadedPizza.push({
+            name: cleanName,
+            uaName: parsedUa || meta.uaName || '',
+            size: size ? (size.includes('30') ? `Діаметр ${size}` : size) : 'Діаметр 30 см',
+            desc: meta.desc || '',
+            price,
+            photo: meta.photo || ''
+          });
+        } else {
+          const fallbackDish = defaultDishMeta.get(rawTitle.toLowerCase());
+          loadedItems.push({
+            cat: section,
+            name: rawTitle,
+            desc: fallbackDish ? fallbackDish.desc : size,
+            weight: size || (fallbackDish ? fallbackDish.weight : ''),
+            price
+          });
+        }
+      }
+
+      if (loadedPizza.length > 0) pizzaMenu = loadedPizza;
+      if (loadedItems.length > 0) menuItems = loadedItems;
+      return loadedPizza.length > 0 || loadedItems.length > 0;
+    }
+
+    async function loadMenuFromSheet() {
+      if (!MENU_CSV_URL || typeof MENU_CSV_URL !== 'string') return;
+      try {
+        const parsed = new URL(MENU_CSV_URL);
+        if (parsed.protocol !== 'https:') return;
+        const response = await fetch(parsed.toString(), { cache: 'no-store' });
+        if (!response.ok) return;
+        const csvText = await response.text();
+        if (applyCsvMenu(csvText)) {
+          renderMenuContent();
+        }
+      } catch (_) {}
+    }
+
     const gridStage = document.getElementById('gridStage');
     const menuGrid = document.getElementById('menuGrid');
     const pizzaCardsGrid = document.getElementById('pizzaCardsGrid');
@@ -1430,8 +1568,8 @@
 
             <div class="pizza-card-body">
               <h3 class="pizza-card-name">${safeName}</h3>
-              <div class="pizza-card-ua">${safeUaName}</div>
-              <span class="pizza-card-size">${safeSize}</span>
+              ${safeUaName ? `<div class="pizza-card-ua">${safeUaName}</div>` : ''}
+              ${safeSize ? `<span class="pizza-card-size">${safeSize}</span>` : ''}
               <p class="pizza-card-desc">${safeDesc}</p>
             </div>
 
@@ -1510,6 +1648,7 @@
 
     menuSearch.addEventListener('input', renderMenuContent);
     renderMenuContent();
+    loadMenuFromSheet();
 
     const modalMapList = document.getElementById('modalMapList');
     modalMapList.innerHTML = venues.map(v => `
