@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="referrer" content="no-referrer" />
-  <title>Меню • MICHELLE coffee &amp; bakery &amp; food — Малин</title>
+  <title>Меню • MICHELLE coffee &amp; bakery &amp; food</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -279,13 +279,24 @@
     }
 
     .btn:active { transform: scale(0.97); }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-sm {
+      min-height: 36px;
+      padding: 6px 14px;
+      font-size: 0.83rem;
+    }
 
     .btn-olive {
       background: var(--olive);
       color: var(--olive-text);
     }
 
-    .btn-olive:hover {
+    .btn-olive:hover:not(:disabled) {
       background: var(--olive-hover);
       transform: translateY(-2px);
       box-shadow: 0 8px 20px rgba(109, 122, 88, 0.28);
@@ -297,10 +308,48 @@
       border-color: var(--border-strong);
     }
 
-    .btn-dark:hover {
+    .btn-dark:hover:not(:disabled) {
       background: var(--bg-soft);
       border-color: var(--accent);
       transform: translateY(-2px);
+    }
+
+    .cart-trigger-btn {
+      background: var(--olive);
+      color: var(--olive-text);
+      border: 1px solid var(--olive);
+      min-height: 40px;
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: inherit;
+      white-space: nowrap;
+      transition: transform 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .cart-trigger-btn:hover {
+      background: var(--olive-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(109, 122, 88, 0.28);
+    }
+
+    .cart-badge {
+      background: rgba(0, 0, 0, 0.25);
+      color: #FFFFFF;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    [data-theme="light"] .cart-badge {
+      background: rgba(255, 255, 255, 0.25);
+      color: #FFFFFF;
     }
 
     .theme-btn {
@@ -473,19 +522,19 @@
       background: var(--pizza-bg);
       border: 1.5px solid var(--pizza-accent);
       border-radius: 20px;
-      padding: 18px 22px;
-      margin-bottom: 20px;
+      padding: 20px 24px;
+      margin-bottom: 22px;
       box-shadow: var(--shadow);
       display: flex;
       align-items: center;
-      gap: 20px;
+      gap: 22px;
     }
 
     .pizza-hero-photo {
-      width: 132px;
-      height: 132px;
+      width: 156px;
+      height: 156px;
       flex-shrink: 0;
-      border-radius: 14px;
+      border-radius: 16px;
       overflow: hidden;
       background: var(--slot-bg);
       border: 1px dashed var(--pizza-accent);
@@ -494,7 +543,7 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 8px;
+      padding: 10px;
     }
 
     .pizza-hero-photo.has-photo {
@@ -507,7 +556,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      border-radius: 14px;
+      border-radius: 16px;
       display: none;
     }
 
@@ -515,15 +564,15 @@
     .pizza-hero-photo.has-photo .slot-placeholder { display: none; }
 
     .pizza-hero-photo .slot-placeholder {
-      font-size: 0.7rem;
-      line-height: 1.25;
+      font-size: 0.72rem;
+      line-height: 1.3;
       color: var(--text-muted);
     }
 
     .pizza-hero-photo .slot-placeholder strong {
       display: block;
       color: var(--text-main);
-      margin-bottom: 2px;
+      margin-bottom: 3px;
     }
 
     .slot-code {
@@ -531,10 +580,10 @@
       margin-top: 4px;
       background: var(--slot-code-bg);
       border: 1px solid var(--border);
-      padding: 2px 5px;
+      padding: 2px 6px;
       border-radius: 6px;
       font-family: monospace;
-      font-size: 0.62rem;
+      font-size: 0.64rem;
       color: var(--accent);
       word-break: break-all;
     }
@@ -633,7 +682,7 @@
     .photo-slot {
       position: relative;
       width: 100%;
-      height: 340px;
+      height: 380px;
       border-radius: 16px;
       overflow: hidden;
       background: var(--slot-bg);
@@ -643,7 +692,7 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 16px;
+      padding: 18px;
     }
 
     .photo-slot.has-photo {
@@ -668,7 +717,7 @@
 
     .slot-placeholder {
       color: var(--text-muted);
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       z-index: 1;
     }
 
@@ -678,7 +727,7 @@
       display: block;
       color: var(--text-main);
       margin-bottom: 4px;
-      font-size: 0.92rem;
+      font-size: 0.94rem;
     }
 
     .pizza-card-body {
@@ -726,7 +775,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
+      flex-wrap: wrap;
       padding-top: 12px;
       border-top: 1px solid var(--border);
     }
@@ -745,17 +795,17 @@
     .menu-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
+      gap: 18px;
     }
 
     .dish-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 18px 20px;
+      border-radius: 20px;
+      padding: 18px;
       display: flex;
+      flex-direction: column;
       justify-content: space-between;
-      align-items: flex-start;
       gap: 14px;
       box-shadow: var(--shadow);
       transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
@@ -765,6 +815,79 @@
       transform: translateY(-3px);
       border-color: var(--border-strong);
       box-shadow: var(--shadow-hover);
+    }
+
+    .dish-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .dish-main {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .dish-thumb {
+      position: relative;
+      width: 156px;
+      height: 156px;
+      flex-shrink: 0;
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--slot-bg);
+      border: 1px dashed var(--border-strong);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8px;
+    }
+
+    .dish-thumb.has-photo {
+      border-style: solid;
+      border-color: var(--border);
+      padding: 0;
+    }
+
+    .dish-thumb img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 2;
+      display: none;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .dish-thumb.has-photo img { display: block; }
+    .dish-card:hover .dish-thumb img { transform: scale(1.05); }
+
+    .dish-thumb .slot-placeholder {
+      font-size: 0.7rem;
+      line-height: 1.25;
+    }
+
+    .dish-thumb .slot-placeholder strong {
+      font-size: 0.78rem;
+      margin-bottom: 3px;
+    }
+
+    .dish-thumb .slot-code {
+      font-size: 0.6rem;
+      padding: 2px 5px;
+      margin-top: 3px;
+    }
+
+    .dish-info {
+      min-width: 0;
+      flex: 1;
     }
 
     .dish-name {
@@ -805,6 +928,298 @@
       flex-shrink: 0;
     }
 
+    .dish-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .variant-select {
+      background: var(--bg-main);
+      color: var(--text-main);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 6px 12px;
+      min-height: 36px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .variant-select:focus { border-color: var(--accent); }
+
+    .add-cart-btn {
+      min-height: 36px;
+      padding: 6px 16px;
+      font-size: 0.84rem;
+      margin-left: auto;
+    }
+
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: var(--modal-backdrop);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      z-index: 250;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.26s ease, visibility 0.26s ease;
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .cart-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 100%;
+      max-width: 440px;
+      height: 100dvh;
+      background: var(--bg-card);
+      border-left: 1px solid var(--border-strong);
+      box-shadow: -14px 0 40px rgba(0, 0, 0, 0.45);
+      z-index: 260;
+      display: flex;
+      flex-direction: column;
+      transform: translate3d(100%, 0, 0);
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .cart-drawer.open {
+      transform: translate3d(0, 0, 0);
+    }
+
+    .cart-drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-section);
+    }
+
+    .cart-drawer-header h2 {
+      font-size: 1.7rem;
+      color: var(--text-main);
+      line-height: 1.1;
+    }
+
+    .cart-close-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      color: var(--text-main);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      font-size: 1.25rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+
+    .cart-close-btn:hover {
+      transform: rotate(90deg);
+      border-color: var(--accent);
+    }
+
+    .cart-drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .cart-empty {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--text-muted);
+      background: var(--bg-main);
+      border: 1px dashed var(--border-strong);
+      border-radius: 16px;
+    }
+
+    .cart-items-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .cart-item-row {
+      background: var(--bg-main);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .cart-item-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .cart-item-title {
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: var(--text-main);
+      line-height: 1.25;
+    }
+
+    .cart-item-meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .cart-item-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .qty-btn:hover { border-color: var(--accent); }
+
+    .qty-val {
+      min-width: 20px;
+      text-align: center;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .cart-item-sum {
+      min-width: 56px;
+      text-align: right;
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--accent);
+    }
+
+    .cart-form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .cart-form-group label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .cart-input,
+    .cart-select,
+    .cart-textarea {
+      width: 100%;
+      background: var(--bg-main);
+      color: var(--text-main);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      outline: none;
+    }
+
+    .cart-input:focus,
+    .cart-select:focus,
+    .cart-textarea:focus {
+      border-color: var(--accent);
+    }
+
+    .cart-textarea {
+      resize: vertical;
+      min-height: 64px;
+    }
+
+    .cart-status-box {
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 0.82rem;
+      line-height: 1.4;
+      display: none;
+    }
+
+    .cart-status-box.info {
+      display: block;
+      background: var(--pill-bg);
+      color: var(--pill-text);
+      border: 1px solid var(--pill-border);
+    }
+
+    .cart-status-box.error {
+      display: block;
+      background: rgba(200, 75, 55, 0.14);
+      color: #E38B7B;
+      border: 1px solid rgba(200, 75, 55, 0.35);
+    }
+
+    .cart-drawer-footer {
+      padding: 16px 20px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-section);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .cart-total-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .cart-total-price {
+      font-size: 1.25rem;
+      color: var(--accent);
+    }
+
+    .cart-actions-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .cart-actions-row .btn {
+      flex: 1;
+      min-height: 42px;
+      padding: 8px 14px;
+      font-size: 0.86rem;
+    }
+
     .footer {
       background: var(--bg-footer);
       border-top: 1px solid var(--border);
@@ -831,7 +1246,7 @@
       display: none;
       align-items: center;
       justify-content: center;
-      z-index: 200;
+      z-index: 300;
       padding: 16px;
       opacity: 0;
       transition: opacity 0.28s ease;
@@ -955,29 +1370,30 @@
     @media (max-width: 600px) {
       .container { padding: 0 16px; }
       .header { padding: 10px 0; }
-      .brand-title { font-size: 1.32rem; letter-spacing: 0.12em; }
-      .brand-sub { font-size: 0.5rem; letter-spacing: 0.14em; }
-      .header-btns { gap: 6px; }
-      .theme-btn { padding: 7px 10px; font-size: 0.78rem; }
-      .header-btns .btn-olive { padding: 8px 13px; font-size: 0.8rem; min-height: 38px; }
+      .brand-title { font-size: 1.28rem; letter-spacing: 0.12em; }
+      .brand-sub { font-size: 0.48rem; letter-spacing: 0.12em; }
+      .header-btns { gap: 5px; }
+      .theme-btn { padding: 7px 9px; font-size: 0.76rem; }
+      .cart-trigger-btn { padding: 7px 11px; font-size: 0.78rem; min-height: 38px; }
+      .header-btns .btn-olive { padding: 8px 11px; font-size: 0.78rem; min-height: 38px; }
       .menu-page { padding: 32px 0 56px; }
       .pizza-item-card { padding: 18px 14px; border-radius: 18px; }
 
       .emily-pizza-banner {
         flex-direction: column;
         align-items: flex-start;
-        padding: 14px 16px;
+        padding: 16px;
         gap: 14px;
         border-radius: 18px;
       }
 
       .pizza-hero-photo {
-        width: 104px;
-        height: 104px;
+        width: 128px;
+        height: 128px;
       }
 
       .pizza-item-card .photo-slot {
-        height: 250px;
+        height: 280px;
       }
 
       .cat-tabs {
@@ -997,11 +1413,14 @@
         font-size: 0.85rem;
       }
 
-      .dish-card { padding: 16px; gap: 10px; }
-      .dish-name { font-size: 1.28rem; }
+      .dish-card { padding: 14px; gap: 10px; }
+      .dish-thumb { width: 112px; height: 112px; }
+      .dish-name { font-size: 1.26rem; }
       .dish-price { font-size: 0.9rem; padding: 5px 11px; }
       .map-item-actions { flex-direction: column; }
       .map-item-actions .btn { width: 100%; }
+      .cart-drawer { max-width: 100%; }
+      .cart-actions-row { flex-direction: column; }
     }
   </style>
 </head>
@@ -1026,6 +1445,10 @@
           <span id="themeIcon">☀️</span>
           <span id="themeLabel">Світла</span>
         </button>
+        <button type="button" class="cart-trigger-btn" id="openCartDrawerBtn" aria-label="Відкрити кошик">
+          <span>🛒 Кошик</span>
+          <span class="cart-badge" id="cartCountBadge">0</span>
+        </button>
         <button type="button" class="btn btn-olive" id="openMapModal">На карті</button>
         <button type="button" class="burger" id="burgerBtn" aria-label="Меню">☰</button>
       </div>
@@ -1036,6 +1459,9 @@
     <div class="container">
       <div class="page-top-bar top-bar-enter">
         <a href="index.html" data-smooth-nav class="btn btn-dark">← На головну</a>
+        <button type="button" class="btn btn-olive btn-sm" id="topBarCartBtn">
+          🛒 Перейти до кошика (<span id="topBarCartCount">0</span>)
+        </button>
       </div>
 
       <div class="section-header title-enter">
@@ -1106,6 +1532,56 @@
     </div>
   </footer>
 
+  <div class="drawer-backdrop" id="cartBackdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartDrawerTitle">
+    <div class="cart-drawer-header">
+      <h2 id="cartDrawerTitle">🛒 Ваше замовлення</h2>
+      <button type="button" class="cart-close-btn" id="closeCartDrawerBtn" aria-label="Закрити кошик">×</button>
+    </div>
+
+    <div class="cart-drawer-body">
+      <div id="cartItemsContainer"></div>
+
+      <div class="cart-form-group">
+        <label for="orderTypeSelect">Спосіб отримання</label>
+        <select id="orderTypeSelect" class="cart-select">
+          <option value="Доставка по місту">Доставка по місту</option>
+          <option value="Доставка на вул. Грушевського">Доставка на вул. Грушевського</option>
+          <option value="Доставка на пл. Соборну">Доставка на пл. Соборну</option>
+          <option value="Самовивіз (MICHELLE на Парковій, 3а)">Самовивіз (MICHELLE на Парковій, 3а)</option>
+        </select>
+      </div>
+
+      <div class="cart-form-group">
+        <label for="customerNameInput">Ваше ім’я</label>
+        <input type="text" id="customerNameInput" class="cart-input" maxlength="80" placeholder="Наприклад, Олександр" />
+      </div>
+
+      <div class="cart-form-group">
+        <label for="customerPhoneInput">Телефон для зв’язку *</label>
+        <input type="tel" id="customerPhoneInput" class="cart-input" maxlength="30" placeholder="+38 (0__) ___ __ __" />
+      </div>
+
+      <div class="cart-form-group">
+        <label for="customerAddressInput">Адреса або коментар до замовлення</label>
+        <textarea id="customerAddressInput" class="cart-textarea" maxlength="300" placeholder="Вулиця, будинок, під’їзд або побажання..."></textarea>
+      </div>
+
+      <div class="cart-status-box" id="cartStatusBox"></div>
+    </div>
+
+    <div class="cart-drawer-footer">
+      <div class="cart-total-line">
+        <span>Разом до сплати:</span>
+        <span class="cart-total-price" id="cartTotalPrice">0 ₴</span>
+      </div>
+      <div class="cart-actions-row">
+        <button type="button" class="btn btn-dark" id="copyOrderBtn">Копіювати</button>
+        <button type="button" class="btn btn-olive" id="submitOrderBtn">Оформити замовлення</button>
+      </div>
+    </div>
+  </aside>
+
   <div class="modal-overlay" id="mapModal" role="dialog" aria-modal="true" aria-labelledby="mapModalTitle">
     <div class="modal">
       <button type="button" class="modal-close" data-close="mapModal" aria-label="Закрити">×</button>
@@ -1118,8 +1594,20 @@
   <script>
     'use strict';
 
-    // Встав сюди посилання на опублікований CSV з Google Таблиці (формат .csv):
     const MENU_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTQlCFullOiBJy9i3iEEZkD8cvoeP5wXKQ-hN8J1Ko_j83jnDR3ZpKnpaAPkUMPcHViBo4Achg25eJZ/pub?output=csv';
+
+    /* =========================================================================
+       НАЛАШТУВАННЯ ДЛЯ TELEGRAM-БОТА
+       ID супергрупи MichelleFoodBot: -1006071912219
+       Примітка: для продакшну на GitHub Pages рекомендується перевипустити токен
+       через /revoke у @BotFather після тестів та за потреби підключити proxyUrl.
+       ========================================================================= */
+    const TELEGRAM_CONFIG = {
+      enabled: true,
+      botToken: '9006282384:AAFCvcgxZjttC-tswx-wamLiZKHu0kSwfMo',
+      chatIds: ['-1006071912219'],
+      proxyUrl: ''
+    };
 
     const curtain = document.getElementById('pageCurtain');
     requestAnimationFrame(() => {
@@ -1186,6 +1674,22 @@
       return str.includes('₴') ? str : `${str} ₴`;
     }
 
+    function parsePriceVariants(rawPrice, rawWeight) {
+      const cleanStr = String(rawPrice || '').replace(/₴/g, '').trim();
+      const parts = cleanStr.split('|').map(s => Number(s.trim())).filter(n => !Number.isNaN(n) && n > 0);
+      const weights = String(rawWeight || '').split('|').map(s => s.trim()).filter(Boolean);
+
+      if (parts.length > 1) {
+        return parts.map((unitPrice, idx) => {
+          const label = weights[idx] || `Варіант ${idx + 1}`;
+          return { label, price: unitPrice };
+        });
+      }
+
+      const singlePrice = parts[0] || 0;
+      return [{ label: weights[0] || '', price: singlePrice }];
+    }
+
     const htmlEl = document.documentElement;
     const themeToggleBtn = document.getElementById('themeToggleBtn');
     const themeIcon = document.getElementById('themeIcon');
@@ -1242,70 +1746,14 @@
     ];
 
     let pizzaMenu = [
-      {
-        name: 'SALAMI',
-        uaName: '(Салямі)',
-        size: 'Діаметр 30 см',
-        desc: 'Томатна база, моцарела, салямі.',
-        price: '290 ₴',
-        photo: 'img/salami.jpg'
-      },
-      {
-        name: 'MARGHARITA',
-        uaName: '(Маргарита)',
-        size: 'Діаметр 30 см',
-        desc: 'Томатна база, моцарела, базилік.',
-        price: '240 ₴',
-        photo: 'img/margherita.jpg'
-      },
-      {
-        name: 'CAPRICCIOSA',
-        uaName: '(Капрічоза)',
-        size: 'Діаметр 30 см',
-        desc: 'Томатна база, моцарела, шинка, печериці, томати чері.',
-        price: '300 ₴',
-        photo: 'img/capricciosa.jpg'
-      },
-      {
-        name: '4 FORMAGGIO',
-        uaName: '(4 Сири)',
-        size: 'Діаметр 30 см',
-        desc: 'Вершкова база, моцарела, горгонзола, дорблю, пармезан.',
-        price: '310 ₴',
-        photo: 'img/four-cheese.jpg'
-      },
-      {
-        name: 'PROSCIUTTO & FIG',
-        uaName: '(Прошуто та Інжир)',
-        size: 'Діаметр 30 см',
-        desc: 'Томатна база, моцарела, прошуто, інжирний конфітюр, рукола.',
-        price: '340 ₴',
-        photo: 'img/prosciutto-fig.jpg'
-      },
-      {
-        name: 'MORTADELLA STRACCIATELLA',
-        uaName: '(Мортаделла та Страчателла)',
-        size: 'Діаметр 30 см',
-        desc: 'Вершкова база, моцарела, мортаделла, страчателла, фісташка.',
-        price: '340 ₴',
-        photo: 'img/mortadella-stracciatella.jpg'
-      },
-      {
-        name: 'TRUFFLE MUSHROOM',
-        uaName: '(Трюфельна з Грибами)',
-        size: 'Діаметр 30 см',
-        desc: 'Вершкова база, моцарела, бри, гриби, печериці, пармезан.',
-        price: '330 ₴',
-        photo: 'img/truffle-mushroom.jpg'
-      },
-      {
-        name: 'BURATTA & CRUDO',
-        uaName: '(Бурата та Крудо)',
-        size: 'Діаметр 30 см',
-        desc: 'Томатна база, моцарела, прошуто, чері, бурата, базилік.',
-        price: '370 ₴',
-        photo: 'img/burrata-crudo.jpg'
-      }
+      { name: 'SALAMI', uaName: '(Салямі)', size: 'Діаметр 30 см', desc: 'Томатна база, моцарела, салямі.', price: '290 ₴', photo: 'img/salami.jpg' },
+      { name: 'MARGHARITA', uaName: '(Маргарита)', size: 'Діаметр 30 см', desc: 'Томатна база, моцарела, базилік.', price: '240 ₴', photo: 'img/margherita.jpg' },
+      { name: 'CAPRICCIOSA', uaName: '(Капрічоза)', size: 'Діаметр 30 см', desc: 'Томатна база, моцарела, шинка, печериці, томати чері.', price: '300 ₴', photo: 'img/capricciosa.jpg' },
+      { name: '4 FORMAGGIO', uaName: '(4 Сири)', size: 'Діаметр 30 см', desc: 'Вершкова база, моцарела, горгонзола, дорблю, пармезан.', price: '310 ₴', photo: 'img/four-cheese.jpg' },
+      { name: 'PROSCIUTTO & FIG', uaName: '(Прошуто та Інжир)', size: 'Діаметр 30 см', desc: 'Томатна база, моцарела, прошуто, інжирний конфітюр, рукола.', price: '340 ₴', photo: 'img/prosciutto-fig.jpg' },
+      { name: 'MORTADELLA STRACCIATELLA', uaName: '(Мортаделла та Страчателла)', size: 'Діаметр 30 см', desc: 'Вершкова база, моцарела, мортаделла, страчателла, фісташка.', price: '340 ₴', photo: 'img/mortadella-stracciatella.jpg' },
+      { name: 'TRUFFLE MUSHROOM', uaName: '(Трюфельна з Грибами)', size: 'Діаметр 30 см', desc: 'Трюфельна база, моцарела, брі, печериці, пармезан.', price: '330 ₴', photo: 'img/truffle-mushroom.jpg' },
+      { name: 'BURATTA & CRUDO', uaName: '(Бурата та Крудо)', size: 'Діаметр 30 см', desc: 'Томатна база, моцарела, прошуто, чері, бурата, базилік.', price: '370 ₴', photo: 'img/burrata-crudo.jpg' }
     ];
 
     let menuItems = [
@@ -1319,18 +1767,15 @@
       { cat: 'coffee', name: 'Капучино', desc: 'Кава • розміри S | M | L', weight: 'S | M | L', price: '50 | 55 | 75 ₴' },
       { cat: 'coffee', name: 'Лате', desc: 'Кава • розміри M | L | XL', weight: 'M | L | XL', price: '55 | 60 | 80 ₴' },
       { cat: 'coffee', name: 'Раф', desc: 'Кава • розміри M | L | XL', weight: 'M | L | XL', price: '60 | 70 | 85 ₴' },
-
       { cat: 'coffee', name: 'Мигдальне лате', desc: 'Кава на рослинному молоці • M | L | XL', weight: 'M | L | XL', price: '80 | 90 | 100 ₴' },
       { cat: 'coffee', name: 'Кокосове лате', desc: 'Кава на рослинному молоці • M | L | XL', weight: 'M | L | XL', price: '80 | 90 | 100 ₴' },
       { cat: 'coffee', name: 'Безлактозне лате', desc: 'Кава на рослинному молоці • M | L | XL', weight: 'M | L | XL', price: '80 | 90 | 100 ₴' },
       { cat: 'coffee', name: 'Мигдальне капучино', desc: 'Кава на рослинному молоці • M | L | XL', weight: 'M | L | XL', price: '80 | 90 | 100 ₴' },
       { cat: 'coffee', name: 'Кокосове капучино', desc: 'Кава на рослинному молоці • M | L | XL', weight: 'M | L | XL', price: '80 | 90 | 100 ₴' },
       { cat: 'coffee', name: 'Безлактозне капучино', desc: 'Кава на рослинному молоці • M | L | XL', weight: 'M | L | XL', price: '80 | 90 | 100 ₴' },
-
       { cat: 'coffee', name: 'Ваніла карамель лате', desc: 'Авторська кава • M | L | XL', weight: 'M | L | XL', price: '65 | 75 | 90 ₴' },
       { cat: 'coffee', name: 'Хатімокко', desc: 'Авторська кава • M | L | XL', weight: 'M | L | XL', price: '90 | 100 | 120 ₴' },
       { cat: 'coffee', name: 'Тропікано', desc: 'Авторська кава • M | L | XL', weight: 'M | L | XL', price: '60 | 65 | 85 ₴' },
-
       { cat: 'coffee', name: 'Какао', desc: 'Не кава • M | L | XL', weight: 'M | L | XL', price: '55 | 65 | 75 ₴' },
       { cat: 'coffee', name: 'Шоколад', desc: 'Не кава • M | L | XL', weight: 'M | L | XL', price: '65 | 75 | 95 ₴' },
       { cat: 'coffee', name: 'Дитячий шейк', desc: 'Не кава • M | L | XL', weight: 'M | L | XL', price: '50 | 55 | 60 ₴' },
@@ -1338,54 +1783,52 @@
       { cat: 'coffee', name: 'Матча без молока', desc: 'Не кава • M | L | XL', weight: 'M | L | XL', price: '50 | 55 | 60 ₴' },
       { cat: 'coffee', name: 'Чай натуральний', desc: 'Не кава • M | L | XL', weight: 'M | L | XL', price: '70 | 80 | 100 ₴' },
       { cat: 'coffee', name: 'Чай заварний', desc: 'Чорний, зелений, червоний, трав’яний • M | L | XL', weight: 'M | L | XL', price: '40 | 50 | 70 ₴' },
-
       { cat: 'coffee', name: 'Добавка: Лимон', desc: 'До напоїв', weight: 'Добавка', price: '5 ₴' },
       { cat: 'coffee', name: 'Добавка: Молоко', desc: 'До напоїв', weight: 'Добавка', price: '5 ₴' },
       { cat: 'coffee', name: 'Добавка: Апельсин', desc: 'До напоїв', weight: 'Добавка', price: '10 ₴' },
       { cat: 'coffee', name: 'Добавка: Сироп', desc: 'До напоїв', weight: 'Добавка', price: '10 ₴' },
       { cat: 'coffee', name: 'Добавка: Маршмелоу', desc: 'До напоїв', weight: 'Добавка', price: '15 ₴' },
-
-      { cat: 'breakfast', name: 'Американські панкейки', desc: 'Сметана, сезонні ягоди, мед.', weight: '250 г', price: '160 ₴' },
-      { cat: 'breakfast', name: 'Вівсянка з сезонними ягодами', desc: 'Вівсянка на безлактозному молоці з чіа, медом та сезонними ягодами.', weight: '300 г', price: '150 ₴' },
-      { cat: 'breakfast', name: 'Бельгійська вафля «Лосось»', desc: 'Бельгійські вафлі, лосось, яйце пашот, гуакамоле, салат.', weight: '300 г', price: '180 ₴' },
-      { cat: 'breakfast', name: 'Бельгійська вафля «Згущенка – морозиво»', desc: 'Бельгійські вафлі зі згущеним молоком, морозивом та сезонними фруктами.', weight: '250 г', price: '150 ₴' },
-      { cat: 'breakfast', name: 'Сирники ванільні', desc: 'Ванільні сирники із сезонними ягодами. З заварним кремом або сметаною.', weight: '285 г', price: '170 ₴' },
-      { cat: 'breakfast', name: 'Млинці з ягодами', desc: 'Млинці з сезонними ягодами. Згущене молоко, сметана або джем на вибір.', weight: '300 г', price: '160 ₴' },
-      { cat: 'breakfast', name: 'Сирники макові', desc: 'Макові сирники із сезонними ягодами. З заварним кремом або сметаною.', weight: '285 г', price: '180 ₴' },
-      { cat: 'breakfast', name: 'Брускета «Тартар»', desc: 'Брускета, бекон, яйце пашот, соус тартар, чері.', weight: '275 г', price: '180 ₴' },
-
-      { cat: 'burgers', name: 'Чізбургер Big', desc: 'Булочка бріош, яловича котлета, бургерний соус, листя салату, томат. Картопля фрі, кетчуп.', weight: '', price: '230 ₴' },
-      { cat: 'burgers', name: 'Чізбургер Chicken', desc: 'Булочка бріош, chicken-котлета, бургерний соус, листя салату, томат. Картопля фрі, кетчуп.', weight: '', price: '220 ₴' },
-      { cat: 'burgers', name: 'Chicken Бургер', desc: 'Булочка бріош, куряча котлета, вершковий соус з кукурудзою, огірок, томати чері. Картопля фрі, кетчуп.', weight: '', price: '270 ₴' },
-      { cat: 'burgers', name: 'Beef-Бургер', desc: 'Булочка бріош, яловича котлета, сир камамбер, синя цибуля, соус смородиновий, овочі. Картопля фрі, кетчуп.', weight: '', price: '290 ₴' },
-      { cat: 'burgers', name: 'Fish Бургер', desc: 'Булочка бріош, філе лосося, соус тартар, листя салату, огірок свіжий, цибуля марс. Картопля фрі, соус дорблю.', weight: '', price: '320 ₴' },
-      { cat: 'burgers', name: 'Chicken Avo Brioche', desc: 'Булочка бріош, куряче філе (грудка), авокадо, соус айолі, листя салату, томат. Картопля фрі, кетчуп.', weight: '', price: '270 ₴' },
-
-      { cat: 'croissants', name: 'Мисливський BBQ', desc: 'Листя салату, мисливські сосиски на грилі, томатна сальса з кетчупом гриль, сир чеддер.', weight: '', price: '210 ₴' },
-      { cat: 'croissants', name: 'Грильове курча', desc: 'Мариновані томати, курка смажена на грилі, синя цибуля, листя салату, лимонно-гірчичний соус.', weight: '', price: '210 ₴' },
-      { cat: 'croissants', name: 'Капрійський', desc: 'Капрезе (веганський), соус песто з петрушкою, помідор, моцарела, рукола.', weight: '', price: '180 ₴' },
-      { cat: 'croissants', name: 'Атмосферний лосось', desc: 'Лосось, листя салату, яєчний крамбл, соус тартар.', weight: '', price: '220 ₴' },
-      { cat: 'croissants', name: 'Болгарський Vepro', desc: 'Бекон, печений болгарський перець, фета, рукола, часникова заправка.', weight: '', price: '200 ₴' },
-
-      { cat: 'pasta', name: 'Паста «Nordic Cream»', desc: 'Паста Tagliatelle, вершковий соус, чері, лосось.', weight: '330 г', price: '220 ₴' },
-      { cat: 'pasta', name: 'Паста «Carbonara»', desc: 'Паста Spaghetti, яйце, пармезан, бекон.', weight: '330 г', price: '200 ₴' },
-      { cat: 'pasta', name: 'Паста «Manzo & Pancetta»', desc: 'Паста Penne, яловичий фарш, бекон, пармезан, чері.', weight: '330 г', price: '230 ₴' },
-      { cat: 'pasta', name: 'Паста «Rosso Mare»', desc: 'Паста Tagliatelle, томатний соус, смажена креветка, зерно, чері.', weight: '330 г', price: '225 ₴' },
-
-      { cat: 'salads', name: 'Салат «Lagoon Salad»', desc: 'Мікс салату, креветка, манго, гірчично-медова заправка.', weight: '300 г', price: '260 ₴' },
-      { cat: 'salads', name: 'Салат «Цезар Classic»', desc: 'Ромен, пармезан, перепелині яйця, чері, курка гриль, крутони, заправка «Цезар».', weight: '300 г', price: '260 ₴' },
-      { cat: 'salads', name: 'Салат «Груша Dorblu»', desc: 'Мікс салату, хамон, сир дорблю, карамелізована груша, горіхи грецькі, гірчично-медовий соус.', weight: '300 г', price: '255 ₴' },
-      { cat: 'salads', name: 'Салат «Fire Mix»', desc: 'Мікс салату, курячі стріпси, пармезан, бейбі кукурудза, авторський соус, томати чері.', weight: '310 г', price: '220 ₴' },
-      { cat: 'salads', name: 'Салат «Mare Fresco»', desc: 'Мікс салату, креветка темпура, томати чері, огірок, авторський соус.', weight: '270 г', price: '270 ₴' },
-
-      { cat: 'snacks', name: 'Нагетси', desc: 'Хрусткі курячі нагетси на вибір: 6 шт або 9 шт.', weight: '6 шт | 9 шт', price: '130 | 175 ₴' },
-      { cat: 'snacks', name: 'Стріпси', desc: 'Соковиті курячі стріпси у хрусткій паніровці.', weight: '6 шт | 9 шт', price: '150 | 180 ₴' },
-      { cat: 'snacks', name: 'Сирні палички', desc: 'Ніжний тягучий сир у золотистій скоринці.', weight: '9 шт', price: '180 ₴' },
-      { cat: 'snacks', name: 'Крильця', desc: 'Апетитні курячі крильця (6 шт або 9 шт).', weight: '6 шт | 9 шт', price: '250 ₴' },
-      { cat: 'snacks', name: 'Картопля фрі', desc: 'Золотиста картопля фрі порції M або L.', weight: 'M | L', price: '80 | 130 ₴' },
-      { cat: 'snacks', name: 'Корн-дог', desc: 'Класичний корн-дог у хрусткому тісті.', weight: '', price: '180 ₴' },
-      { cat: 'snacks', name: 'Креветка темпура', desc: 'Тигрові креветки у легкому клярі темпура.', weight: '5 шт', price: '220 ₴' },
-      { cat: 'snacks', name: 'Соуси', desc: 'На вибір: сирний, кисло-солодкий, часниковий, барбекю, тартар, кетчуп.', weight: '1 порція', price: '20 ₴' }
+      { cat: 'breakfast', name: 'Американські панкейки', desc: 'Сметана, сезонні ягоди, мед.', weight: '250 г', price: '160 ₴', photo: 'img/american-pancakes.jpg' },
+      { cat: 'breakfast', name: 'Бельгійська вафля Лосось', desc: 'Бельгійські вафлі, лосось, яйце пашот, гуакамоле, салат.', weight: '300 г', price: '180 ₴', photo: 'img/waffle-salmon.jpg' },
+      { cat: 'breakfast', name: 'Вівсянка з сезонними ягодами', desc: 'Вівсянка на безлактозному молоці з чіа, медом та сезонними ягодами.', weight: '300 г', price: '150 ₴', photo: 'img/oatmeal-berries.jpg' },
+      { cat: 'breakfast', name: 'Бельгійська вафля Згущенка - морозиво', desc: 'Бельгійські вафлі з морозивом та сезонними фруктами.', weight: '250 г', price: '150 ₴', photo: 'img/waffle-condensed-icecream.jpg' },
+      { cat: 'breakfast', name: 'Млинці з ягодами', desc: 'Заправка на вибір: згущене молоко, сметана, джем.', weight: '', price: '160 ₴', photo: 'img/crepes-berries.jpg' },
+      { cat: 'breakfast', name: 'Сирники ванільні', desc: 'Ванільні сирники з сезонними ягодами. Подача: з заварним кремом або сметаною.', weight: '285 г', price: '170 ₴' },
+      { cat: 'breakfast', name: 'Сирники макові', desc: 'Сирники макові з сезонними ягодами. Подача: з заварним кремом або сметаною.', weight: '285 г', price: '180 ₴', photo: 'img/syrnyky-poppy.jpg' },
+      { cat: 'breakfast', name: 'Брускета тартар', desc: 'Брускета, бекон, яйце пашот, соус тартар, черрі.', weight: '275 г', price: '180 ₴', photo: 'img/bruschetta-tartar.jpg' },
+      { cat: 'burgers', name: 'Чізбургер Bif', desc: 'Булочка бріош, яловича котлета, бургерний соус, листя салату, томат. Подача: фрі, соус кетчуп.', weight: '300 г', price: '230 ₴', photo: 'img/cheeseburger-bif.jpg' },
+      { cat: 'burgers', name: 'Чізбургер Chicken', desc: 'Булочка бріош, chicken котлета, бургерний соус, листя салату, томат. Подача: фрі, соус кетчуп.', weight: '300 г', price: '220 ₴' },
+      { cat: 'burgers', name: 'Chicken бургер', desc: 'Булочка бріош, куряча котлета, вершковий соус з кукурудзою, огірок, томат черрі. Подача: фрі, соус кетчуп.', weight: '350 г', price: '270 ₴', photo: 'img/chicken-burger.jpg' },
+      { cat: 'burgers', name: 'Beaf - бургер', desc: 'Булочка бріош, яловича котлета, сир камамбер, синя цибуля, соус смородиновий, овочі. Подача: фрі, соус кетчуп.', weight: '350 г', price: '290 ₴', photo: 'img/beaf-burger.jpg' },
+      { cat: 'burgers', name: 'Chicken Avo Brioche', desc: 'Булочка бріош, куряче філе (грудка), авокадо, соус айолі, листя салату, томат. Подача: фрі, соус кетчуп.', weight: '300 г', price: '270 ₴', photo: 'img/chicken-avo-brioche.jpg' },
+      { cat: 'burgers', name: 'Fish бургер', desc: 'Булочка бріош, філе лосося, соус тартар, листя салату, огірок свіжий, цибуля Марс. Подача: фрі, соус дорблю.', weight: '300 г', price: '320 ₴', photo: 'img/fish-burger.jpg' },
+      { cat: 'croissants', name: 'Мисливський BBQ', desc: 'Листя салату, мисливські сосиски на грилі, томатна сальса з кетчупом гриль, сир чедр.', weight: '', price: '210 ₴', photo: 'img/croissant-bbq.jpg' },
+      { cat: 'croissants', name: 'Грильове курча', desc: 'Мариновані томати, курка смажена на грилі, синя цибуля, листя салату, лимонно-гірчичний соус.', weight: '', price: '210 ₴', photo: 'img/croissant-grilled-chicken.jpg' },
+      { cat: 'croissants', name: 'Атмосферний лосось', desc: 'Лосось, листя салату, яєчний крамбл, соус тартар.', weight: '', price: '220 ₴', photo: 'img/croissant-salmon.jpg' },
+      { cat: 'croissants', name: 'Капрійський', desc: 'Капрезе (веганський), соус песто з петрушкою, помідор, моцарелла, рукола.', weight: '', price: '180 ₴', photo: 'img/croissant-caprese.jpg' },
+      { cat: 'croissants', name: 'Болгарський вепр', desc: 'Бекон, печений болгарський перець, фета, рукола, часникова заправка.', weight: '', price: '200 ₴', photo: 'img/croissant-bulgarian-boar.jpg' },
+      { cat: 'pasta', name: 'Паста Carbonaro', desc: 'Паста spaghetti, яйце, пармезан, бекон.', weight: '330 г', price: '200 ₴', photo: 'img/pasta-carbonaro.jpg' },
+      { cat: 'pasta', name: 'Паста Rosso Mare', desc: 'Паста Tagliatelle, томатний соус, смажена креветка, зерно, черрі.', weight: '330 г', price: '225 ₴', photo: 'img/pasta-rosso-mare.jpg' },
+      { cat: 'pasta', name: 'Паста Nordic Cream', desc: 'Паста Tagliatelle, вершковий соус, чері, лосось.', weight: '330 г', price: '220 ₴', photo: 'img/pasta-nordic-cream.jpg' },
+      { cat: 'pasta', name: 'Паста Manzo & Pancetta', desc: 'Паста Пенне, яловичий фарш, бекон, пармезан, чері.', weight: '330 г', price: '230 ₴', photo: 'img/pasta-manzo-pancetta.jpg' },
+      { cat: 'salads', name: 'Салат Lagoon Salad', desc: 'Мікс салату, креветка, манго, гірчично-медова заправка.', weight: '300 г', price: '260 ₴', photo: 'img/salad-lagoon.jpg' },
+      { cat: 'salads', name: 'Салат Цезар Classic', desc: 'Ромен, пармезан, перепелині яйця, чері, курка гриль, крутони, заправка цезар.', weight: '300 г', price: '260 ₴', photo: 'img/salad-caesar-classic.jpg' },
+      { cat: 'salads', name: 'Салат Fire Mix', desc: 'Мікс салату, курячі стріпси, пармезан, бейбі кукурудза, авторський соус, томат черрі.', weight: '310 г', price: '220 ₴', photo: 'img/salad-fire-mix.jpg' },
+      { cat: 'salads', name: 'Салат Груша Dorblu', desc: 'Мікс салату, хамон, сир дорблю, карамелізована груша, горіхи грецькі, гірчично-медовий соус.', weight: '300 г', price: '255 ₴', photo: 'img/salad-pear-dorblu.jpg' },
+      { cat: 'salads', name: 'Салат Mare Fresco', desc: 'Мікс салату, креветка темпура, томат черрі, огірок, авторський соус.', weight: '270 г', price: '270 ₴', photo: 'img/salad-mare-fresco.jpg' },
+      { cat: 'snacks', name: 'Нагетси', desc: 'Хрусткі курячі нагетси (6 шт або 9 шт).', weight: '6 шт | 9 шт', price: '130 | 175 ₴' },
+      { cat: 'snacks', name: 'Стріпси', desc: 'Соковиті курячі стріпси (6 шт або 9 шт).', weight: '6 шт | 9 шт', price: '150 | 180 ₴' },
+      { cat: 'snacks', name: 'Сирні палички', desc: 'Сирні палички у хрусткій паніровці.', weight: '9 шт', price: '180 ₴' },
+      { cat: 'snacks', name: 'Крильця', desc: 'Курячі крильця.', weight: '5 шт', price: '150 ₴' },
+      { cat: 'snacks', name: 'Картопля фрі', desc: 'Картопля фрі порції M або L.', weight: 'M | L', price: '80 | 130 ₴' },
+      { cat: 'snacks', name: 'Корн дог', desc: 'Корн дог.', weight: '', price: '180 ₴' },
+      { cat: 'snacks', name: 'Креветка темпура', desc: 'Креветка темпура.', weight: '5 шт', price: '220 ₴' },
+      { cat: 'snacks', name: 'Соус Кетчуп', desc: 'Соус до страв.', weight: '1 порція', price: '20 ₴' },
+      { cat: 'snacks', name: 'Соус Сирний', desc: 'Соус до страв.', weight: '1 порція', price: '20 ₴' },
+      { cat: 'snacks', name: 'Соус Барбекю', desc: 'Соус до страв.', weight: '1 порція', price: '20 ₴' },
+      { cat: 'snacks', name: 'Соус Тартар', desc: 'Соус до страв.', weight: '1 порція', price: '20 ₴' },
+      { cat: 'snacks', name: 'Соус Кисло-солодкий', desc: 'Соус до страв.', weight: '1 порція', price: '20 ₴' },
+      { cat: 'snacks', name: 'Соус Часниковий', desc: 'Соус до страв.', weight: '1 порція', price: '20 ₴' }
     ];
 
     const defaultDishMeta = new Map(menuItems.map(item => [item.name.toLowerCase(), item]));
@@ -1451,7 +1894,7 @@
         '4 FORMAGGIO': { uaName: '(4 Сири)', desc: 'Вершкова база, моцарела, горгонзола, дорблю, пармезан.', photo: 'img/four-cheese.jpg' },
         'PROSCIUTTO & FIG': { uaName: '(Прошуто та Інжир)', desc: 'Томатна база, моцарела, прошуто, інжирний конфітюр, рукола.', photo: 'img/prosciutto-fig.jpg' },
         'MORTADELLA STRACCIATELLA': { uaName: '(Мортаделла та Страчателла)', desc: 'Вершкова база, моцарела, мортаделла, страчателла, фісташка.', photo: 'img/mortadella-stracciatella.jpg' },
-        'TRUFFLE MUSHROOM': { uaName: '(Трюфельна з Грибами)', desc: 'Вершкова база, моцарела, бри, гриби, печериці, пармезан.', photo: 'img/truffle-mushroom.jpg' },
+        'TRUFFLE MUSHROOM': { uaName: '(Трюфельна з Грибами)', desc: 'Трюфельна база, моцарела, брі, печериці, пармезан.', photo: 'img/truffle-mushroom.jpg' },
         'BURATTA & CRUDO': { uaName: '(Бурата та Крудо)', desc: 'Томатна база, моцарела, прошуто, чері, бурата, базилік.', photo: 'img/burrata-crudo.jpg' }
       };
 
@@ -1493,7 +1936,8 @@
             name: rawTitle,
             desc: fallbackDish ? fallbackDish.desc : size,
             weight: size || (fallbackDish ? fallbackDish.weight : ''),
-            price
+            price,
+            photo: fallbackDish ? (fallbackDish.photo || '') : ''
           });
         }
       }
@@ -1516,6 +1960,249 @@
         }
       } catch (_) {}
     }
+
+    let cart = [];
+    try {
+      const rawCart = localStorage.getItem('michelle_cart_v1');
+      if (rawCart) {
+        const parsed = JSON.parse(rawCart);
+        if (Array.isArray(parsed)) cart = parsed;
+      }
+    } catch (_) {}
+
+    const cartBadge = document.getElementById('cartCountBadge');
+    const topBarCartCount = document.getElementById('topBarCartCount');
+    const cartBackdrop = document.getElementById('cartBackdrop');
+    const cartDrawer = document.getElementById('cartDrawer');
+    const cartItemsContainer = document.getElementById('cartItemsContainer');
+    const cartTotalPrice = document.getElementById('cartTotalPrice');
+    const cartStatusBox = document.getElementById('cartStatusBox');
+
+    function saveCart() {
+      try {
+        localStorage.setItem('michelle_cart_v1', JSON.stringify(cart));
+      } catch (_) {}
+    }
+
+    function setCartStatus(type, msg) {
+      cartStatusBox.className = 'cart-status-box';
+      if (!msg) {
+        cartStatusBox.textContent = '';
+        return;
+      }
+      cartStatusBox.classList.add(type);
+      cartStatusBox.textContent = msg;
+    }
+
+    function openCartDrawer() {
+      cartBackdrop.classList.add('open');
+      cartDrawer.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCartDrawer() {
+      cartBackdrop.classList.remove('open');
+      cartDrawer.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('openCartDrawerBtn').addEventListener('click', openCartDrawer);
+    document.getElementById('topBarCartBtn').addEventListener('click', openCartDrawer);
+    document.getElementById('closeCartDrawerBtn').addEventListener('click', closeCartDrawer);
+    cartBackdrop.addEventListener('click', closeCartDrawer);
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && cartDrawer.classList.contains('open')) closeCartDrawer();
+    });
+
+    function addToCart(id, title, variantLabel, unitPrice) {
+      const priceNum = Number(unitPrice) || 0;
+      if (!title || priceNum <= 0) return;
+
+      const key = `${title}__${variantLabel || ''}`;
+      const existing = cart.find(item => item.key === key);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({
+          key,
+          id,
+          title,
+          variant: variantLabel || '',
+          price: priceNum,
+          qty: 1
+        });
+      }
+      saveCart();
+      renderCart();
+      setCartStatus('', '');
+    }
+
+    function changeCartQty(index, delta) {
+      const item = cart[index];
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart.splice(index, 1);
+      }
+      saveCart();
+      renderCart();
+    }
+
+    function renderCart() {
+      const totalQty = cart.reduce((sum, i) => sum + i.qty, 0);
+      const totalSum = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+
+      cartBadge.textContent = String(totalQty);
+      topBarCartCount.textContent = String(totalQty);
+      cartTotalPrice.textContent = `${totalSum} ₴`;
+
+      if (!cart.length) {
+        cartItemsContainer.innerHTML = `
+          <div class="cart-empty">
+            Кошик порожній.<br />Оберіть каву, піцу або страву в меню.
+          </div>
+        `;
+        return;
+      }
+
+      cartItemsContainer.innerHTML = `
+        <div class="cart-items-list">
+          ${cart.map((item, idx) => `
+            <div class="cart-item-row">
+              <div class="cart-item-info">
+                <div class="cart-item-title">${escapeHtml(item.title)}</div>
+                <div class="cart-item-meta">${item.variant ? `${escapeHtml(item.variant)} • ` : ''}${item.price} ₴</div>
+              </div>
+              <div class="cart-item-controls">
+                <button type="button" class="qty-btn" data-qty-idx="${idx}" data-delta="-1" aria-label="Зменшити">−</button>
+                <span class="qty-val">${item.qty}</span>
+                <button type="button" class="qty-btn" data-qty-idx="${idx}" data-delta="1" aria-label="Збільшити">+</button>
+                <span class="cart-item-sum">${item.price * item.qty} ₴</span>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+
+      cartItemsContainer.querySelectorAll('.qty-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.qtyIdx);
+          const delta = Number(btn.dataset.delta);
+          changeCartQty(idx, delta);
+        });
+      });
+    }
+
+    function buildOrderSummaryText() {
+      const orderType = document.getElementById('orderTypeSelect').value;
+      const name = document.getElementById('customerNameInput').value.trim();
+      const phone = document.getElementById('customerPhoneInput').value.trim();
+      const address = document.getElementById('customerAddressInput').value.trim();
+      const totalSum = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+
+      const lines = [
+        '🍽 НОВЕ ЗАМОВЛЕННЯ • MICHELLE / hey Emily pizza',
+        `📍 Отримання: ${orderType}`,
+        name ? `👤 Клієнт: ${name}` : null,
+        `📞 Телефон: ${phone || 'не вказано'}`,
+        address ? `📝 Адреса / коментар: ${address}` : null,
+        '',
+        '📋 Позиції:',
+        ...cart.map((i, idx) => {
+          const opt = i.variant ? ` (${i.variant})` : '';
+          return `${idx + 1}. ${i.title}${opt} — ${i.qty} шт × ${i.price} ₴ = ${i.qty * i.price} ₴`;
+        }),
+        '',
+        `💰 Разом: ${totalSum} ₴`
+      ].filter(Boolean);
+
+      return lines.join('\n');
+    }
+
+    async function sendOrderToTelegram(text) {
+      if (TELEGRAM_CONFIG.proxyUrl) {
+        const res = await fetch(TELEGRAM_CONFIG.proxyUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ text })
+        });
+        if (!res.ok) throw new Error('Proxy error');
+        return true;
+      }
+
+      if (!TELEGRAM_CONFIG.enabled || !TELEGRAM_CONFIG.botToken || !Array.isArray(TELEGRAM_CONFIG.chatIds) || !TELEGRAM_CONFIG.chatIds.length) {
+        return false;
+      }
+
+      for (const chatId of TELEGRAM_CONFIG.chatIds) {
+        const url = `https://api.telegram.org/bot${encodeURIComponent(TELEGRAM_CONFIG.botToken)}/sendMessage`;
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            chat_id: chatId,
+            text
+          })
+        });
+        if (!res.ok) throw new Error('Telegram API error');
+      }
+      return true;
+    }
+
+    document.getElementById('copyOrderBtn').addEventListener('click', async () => {
+      if (!cart.length) {
+        setCartStatus('error', 'Спочатку додайте хоча б одну позицію до кошика.');
+        return;
+      }
+      const text = buildOrderSummaryText();
+      try {
+        await navigator.clipboard.writeText(text);
+        setCartStatus('info', 'Текст замовлення скопійовано в буфер обміну.');
+      } catch (_) {
+        setCartStatus('info', 'Скопіюйте текст вручну з вікна або оформіть замовлення.');
+      }
+    });
+
+    document.getElementById('submitOrderBtn').addEventListener('click', async () => {
+      if (!cart.length) {
+        setCartStatus('error', 'Кошик порожній. Додайте страви або напої.');
+        return;
+      }
+      const phone = document.getElementById('customerPhoneInput').value.trim();
+      if (!phone) {
+        setCartStatus('error', 'Будь ласка, вкажіть номер телефону для підтвердження замовлення.');
+        document.getElementById('customerPhoneInput').focus();
+        return;
+      }
+
+      const text = buildOrderSummaryText();
+      const submitBtn = document.getElementById('submitOrderBtn');
+      submitBtn.disabled = true;
+
+      try {
+        const sent = await sendOrderToTelegram(text);
+        if (sent) {
+          setCartStatus('info', 'Замовлення успішно надіслано в Telegram! Очікуйте дзвінка для підтвердження.');
+          cart = [];
+          saveCart();
+          renderCart();
+        } else {
+          try {
+            await navigator.clipboard.writeText(text);
+          } catch (_) {}
+          setCartStatus(
+            'info',
+            'Замовлення сформовано та скопійовано. Telegram-бот ще не підключено (заповніть TELEGRAM_CONFIG у коді, коли створите бота).'
+          );
+        }
+      } catch (_) {
+        setCartStatus('error', 'Не вдалося надіслати в Telegram. Перевірте токен/chat_id або скопіюйте замовлення.');
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+
+    renderCart();
 
     const gridStage = document.getElementById('gridStage');
     const menuGrid = document.getElementById('menuGrid');
@@ -1555,6 +2242,8 @@
         const safeDesc = escapeHtml(p.desc);
         const safePrice = escapeHtml(p.price);
         const safePath = escapeHtml(safeImagePath(p.photo));
+        const unitPrice = parsePriceVariants(p.price, p.size)[0].price;
+
         return `
           <article class="pizza-item-card ${animClass}" style="animation-delay:${delay}s">
             <div class="photo-slot" data-pizza-slot="${i}">
@@ -1575,7 +2264,13 @@
 
             <div class="pizza-card-bottom">
               <div class="pizza-bottom-price">${safePrice}</div>
-              <a href="tel:+380774727700" class="btn btn-dark">Замовити</a>
+              <button
+                type="button"
+                class="btn btn-olive btn-sm add-pizza-btn"
+                data-title="${escapeHtml(`Піца ${p.name} ${p.uaName}`.trim())}"
+                data-variant="${escapeHtml(p.size || '30 см')}"
+                data-price="${unitPrice}"
+              >+ У кошик</button>
             </div>
           </article>
         `;
@@ -1585,6 +2280,13 @@
         const slotEl = pizzaCardsGrid.querySelector(`[data-pizza-slot="${i}"]`);
         const imgEl = slotEl ? slotEl.querySelector('img') : null;
         bindSafeImage(imgEl, slotEl, p.photo);
+      });
+
+      pizzaCardsGrid.querySelectorAll('.add-pizza-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          addToCart(btn.dataset.title, btn.dataset.title, btn.dataset.variant, btn.dataset.price);
+          openCartDrawer();
+        });
       });
     }
 
@@ -1615,17 +2317,86 @@
         const shouldAnimate = i < 12;
         const animClass = shouldAnimate ? (i % 2 === 0 ? 'anim-left' : 'anim-right') : '';
         const styleAttr = shouldAnimate ? `style="animation-delay:${i * 0.025}s"` : '';
+        const safeName = escapeHtml(item.name);
+        const validPhoto = safeImagePath(item.photo);
+        const safePath = escapeHtml(validPhoto);
+        const variants = parsePriceVariants(item.price, item.weight);
+
+        const thumbHtml = validPhoto ? `
+          <div class="dish-thumb" data-dish-slot="${i}">
+            <img alt="${safeName}" />
+            <div class="slot-placeholder">
+              <strong>Фото</strong>
+              <span class="slot-code">${safePath}</span>
+            </div>
+          </div>
+        ` : '';
+
+        const variantControlHtml = variants.length > 1 ? `
+          <select class="variant-select" data-dish-select="${i}" aria-label="Оберіть варіант для ${safeName}">
+            ${variants.map((v, vIdx) => `
+              <option value="${vIdx}" data-label="${escapeHtml(v.label)}" data-price="${v.price}">
+                ${escapeHtml(v.label)} — ${v.price} ₴
+              </option>
+            `).join('')}
+          </select>
+        ` : '';
+
         return `
           <div class="dish-card ${animClass}" ${styleAttr}>
-            <div>
-              <div class="dish-name">${escapeHtml(item.name)}</div>
-              <div class="dish-desc">${escapeHtml(item.desc)}</div>
-              ${item.weight ? `<span class="dish-weight">${escapeHtml(item.weight)}</span>` : ''}
+            <div class="dish-top">
+              <div class="dish-main">
+                ${thumbHtml}
+                <div class="dish-info">
+                  <div class="dish-name">${safeName}</div>
+                  <div class="dish-desc">${escapeHtml(item.desc)}</div>
+                  ${item.weight ? `<span class="dish-weight">${escapeHtml(item.weight)}</span>` : ''}
+                </div>
+              </div>
+              <div class="dish-price">${escapeHtml(item.price)}</div>
             </div>
-            <div class="dish-price">${escapeHtml(item.price)}</div>
+
+            <div class="dish-actions">
+              ${variantControlHtml}
+              <button
+                type="button"
+                class="btn btn-olive add-cart-btn"
+                data-dish-add="${i}"
+              >+ У кошик</button>
+            </div>
           </div>
         `;
       }).join('');
+
+      filtered.forEach((item, i) => {
+        if (item.photo) {
+          const slotEl = menuGrid.querySelector(`[data-dish-slot="${i}"]`);
+          const imgEl = slotEl ? slotEl.querySelector('img') : null;
+          bindSafeImage(imgEl, slotEl, item.photo);
+        }
+
+        const addBtn = menuGrid.querySelector(`[data-dish-add="${i}"]`);
+        const selectEl = menuGrid.querySelector(`[data-dish-select="${i}"]`);
+        const variants = parsePriceVariants(item.price, item.weight);
+
+        if (addBtn) {
+          addBtn.addEventListener('click', () => {
+            let chosenLabel = variants[0].label;
+            let chosenPrice = variants[0].price;
+
+            if (selectEl) {
+              const opt = selectEl.options[selectEl.selectedIndex];
+              if (opt) {
+                chosenLabel = opt.dataset.label || chosenLabel;
+                chosenPrice = Number(opt.dataset.price) || chosenPrice;
+              }
+            }
+
+            addToCart(item.name, item.name, chosenLabel, chosenPrice);
+            openCartDrawer();
+          });
+        }
+      });
     }
 
     function switchMenuSmoothly() {
