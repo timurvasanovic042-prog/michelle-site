@@ -982,7 +982,7 @@
       top: 0;
       right: 0;
       width: 100%;
-      max-width: 440px;
+      max-width: 450px;
       height: 100dvh;
       background: var(--bg-card);
       border-left: 1px solid var(--border-strong);
@@ -1040,7 +1040,7 @@
       padding: 18px 20px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
     }
 
     .cart-empty {
@@ -1126,6 +1126,12 @@
       color: var(--accent);
     }
 
+    .cart-form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
     .cart-form-group {
       display: flex;
       flex-direction: column;
@@ -1160,7 +1166,39 @@
 
     .cart-textarea {
       resize: vertical;
-      min-height: 64px;
+      min-height: 68px;
+    }
+
+    .payment-pills {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .payment-pill-label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 10px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-main);
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .payment-pill-label input {
+      display: none;
+    }
+
+    .payment-pill-label:has(input:checked) {
+      background: var(--pill-bg);
+      color: var(--pill-text);
+      border-color: var(--olive);
     }
 
     .cart-status-box {
@@ -1420,6 +1458,7 @@
       .map-item-actions { flex-direction: column; }
       .map-item-actions .btn { width: 100%; }
       .cart-drawer { max-width: 100%; }
+      .cart-form-row { grid-template-columns: 1fr; }
       .cart-actions-row { flex-direction: column; }
     }
   </style>
@@ -1468,21 +1507,22 @@
         <div class="section-eyebrow">MICHELLE coffee &amp; bakery &amp; food</div>
         <h1 class="section-title">Наше меню</h1>
         <p class="section-desc">
-          Кава, сніданки, бургери, пасти, салати та піца hey Emily pizza.
+          Кава, десерти, сніданки, бургери, круасани, пасти, салати та піца hey Emily pizza.
         </p>
         <div class="kitchen-banner">
-          Замовлення готуються на <strong>MICHELLE на Парковій</strong> з доставкою на <strong>Грушевського</strong>, <strong>пл. Соборну</strong> та по місту.
+          Готуємо на <strong>MICHELLE на Парковій</strong> з доставкою на <strong>Грушевського</strong>, <strong>пл. Соборну</strong> та по місту.
         </div>
       </div>
 
       <div class="menu-controls controls-enter">
         <div class="search-box">
-          <input type="text" id="menuSearch" maxlength="100" placeholder="Пошук кави, піци або позиції..." />
+          <input type="text" id="menuSearch" maxlength="100" placeholder="Пошук кави, десерту, піци або страви..." />
         </div>
 
         <div class="cat-tabs" id="catTabs">
           <button type="button" class="cat-btn active" data-cat="all">Усе меню</button>
           <button type="button" class="cat-btn" data-cat="coffee">Кава та напої</button>
+          <button type="button" class="cat-btn" data-cat="desserts">Десерти</button>
           <button type="button" class="cat-btn" data-cat="pizza">Піца (hey Emily pizza)</button>
           <button type="button" class="cat-btn" data-cat="breakfast">Сніданки</button>
           <button type="button" class="cat-btn" data-cat="burgers">Бургери</button>
@@ -1507,7 +1547,7 @@
             <div class="emily-tag">🍕 Окреме меню піци • Ø 30 см</div>
             <h2 class="emily-title">Меню піци • <span>hey Emily pizza</span></h2>
             <p class="emily-desc">
-              Окреме меню від <strong>hey Emily pizza</strong> (діаметр усіх піц — <strong>30 см</strong>). <strong>Доставка безкоштовна</strong>.
+              Усі піци <strong>30 см</strong>. <strong>Доставка безкоштовна</strong>.
             </p>
             <div class="pizza-order-bar">
               <span class="free-delivery-pill">✓ Доставка безкоштовна</span>
@@ -1552,19 +1592,50 @@
         </select>
       </div>
 
-      <div class="cart-form-group">
-        <label for="customerNameInput">Ваше ім’я</label>
-        <input type="text" id="customerNameInput" class="cart-input" maxlength="80" placeholder="Наприклад, Олександр" />
+      <div class="cart-form-row">
+        <div class="cart-form-group">
+          <label for="orderTimingSelect">Коли приготувати</label>
+          <select id="orderTimingSelect" class="cart-select">
+            <option value="Якнайшвидше">Якнайшвидше</option>
+            <option value="На конкретний час (передзамовлення)">На конкретний час</option>
+          </select>
+        </div>
+
+        <div class="cart-form-group" id="scheduledTimeGroup" style="display:none;">
+          <label for="scheduledTimeInput">На яку годину</label>
+          <input type="time" id="scheduledTimeInput" class="cart-input" value="18:00" />
+        </div>
       </div>
 
       <div class="cart-form-group">
-        <label for="customerPhoneInput">Телефон для зв’язку *</label>
-        <input type="tel" id="customerPhoneInput" class="cart-input" maxlength="30" placeholder="+38 (0__) ___ __ __" />
+        <label>Спосіб оплати</label>
+        <div class="payment-pills">
+          <label class="payment-pill-label">
+            <input type="radio" name="paymentMethod" value="Карткою" checked />
+            <span>💳 Карткою</span>
+          </label>
+          <label class="payment-pill-label">
+            <input type="radio" name="paymentMethod" value="Готівкою" />
+            <span>💵 Готівкою</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="cart-form-row">
+        <div class="cart-form-group">
+          <label for="customerNameInput">Ваше ім’я</label>
+          <input type="text" id="customerNameInput" class="cart-input" maxlength="80" placeholder="Олександр" />
+        </div>
+
+        <div class="cart-form-group">
+          <label for="customerPhoneInput">Телефон *</label>
+          <input type="tel" id="customerPhoneInput" class="cart-input" maxlength="30" placeholder="+38 (0__) ___ __ __" />
+        </div>
       </div>
 
       <div class="cart-form-group">
-        <label for="customerAddressInput">Адреса або коментар до замовлення</label>
-        <textarea id="customerAddressInput" class="cart-textarea" maxlength="300" placeholder="Вулиця, будинок, під’їзд або побажання..."></textarea>
+        <label for="customerAddressInput">Адреса або коментар</label>
+        <textarea id="customerAddressInput" class="cart-textarea" maxlength="300" placeholder="Вулиця, будинок, час або побажання..."></textarea>
       </div>
 
       <div class="cart-status-box" id="cartStatusBox"></div>
@@ -1596,12 +1667,6 @@
 
     const MENU_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTQlCFullOiBJy9i3iEEZkD8cvoeP5wXKQ-hN8J1Ko_j83jnDR3ZpKnpaAPkUMPcHViBo4Achg25eJZ/pub?output=csv';
 
-    /* =========================================================================
-       НАЛАШТУВАННЯ ДЛЯ TELEGRAM-БОТА
-       ID супергрупи MichelleFoodBot: -1006071912219
-       Примітка: для продакшну на GitHub Pages рекомендується перевипустити токен
-       через /revoke у @BotFather після тестів та за потреби підключити proxyUrl.
-       ========================================================================= */
     const TELEGRAM_CONFIG = {
       enabled: true,
       botToken: '9006282384:AAFCvcgxZjttC-tswx-wamLiZKHu0kSwfMo',
@@ -1640,7 +1705,7 @@
     }
 
     function safeImagePath(path) {
-      const cleaned = String(path).trim();
+      const cleaned = String(path || '').trim();
       return /^img\/[a-zA-Z0-9._-]+$/.test(cleaned) ? cleaned : '';
     }
 
@@ -1656,21 +1721,37 @@
       return '#';
     }
 
-    function bindSafeImage(imgEl, slotEl, src) {
-      const validSrc = safeImagePath(src);
-      if (!validSrc || !imgEl || !slotEl) return;
+    function bindSafeImage(imgEl, slotEl, primarySrc, fallbackSources = []) {
+      const candidates = [primarySrc, ...fallbackSources]
+        .map(safeImagePath)
+        .filter((v, idx, arr) => v && arr.indexOf(v) === idx);
+
+      if (!candidates.length || !imgEl || !slotEl) return;
+
+      let attemptIndex = 0;
       slotEl.classList.remove('has-photo');
+
+      const tryLoad = () => {
+        if (attemptIndex >= candidates.length) {
+          slotEl.classList.remove('has-photo');
+          imgEl.removeAttribute('src');
+          return;
+        }
+        imgEl.src = candidates[attemptIndex];
+      };
+
       imgEl.onload = () => slotEl.classList.add('has-photo');
       imgEl.onerror = () => {
-        slotEl.classList.remove('has-photo');
-        imgEl.removeAttribute('src');
+        attemptIndex += 1;
+        tryLoad();
       };
-      imgEl.src = validSrc;
+
+      tryLoad();
     }
 
     function formatPrice(rawPrice) {
       const str = String(rawPrice || '').trim();
-      if (!str) return '';
+      if (!str || str === '0') return '';
       return str.includes('₴') ? str : `${str} ₴`;
     }
 
@@ -1688,6 +1769,14 @@
 
       const singlePrice = parts[0] || 0;
       return [{ label: weights[0] || '', price: singlePrice }];
+    }
+
+    function normalizeDishKey(str) {
+      return String(str || '')
+        .toLowerCase()
+        .replace(/[«»"'’`]/g, '')
+        .replace(/[^a-zа-яіїєґ0-9]+/gi, ' ')
+        .trim();
     }
 
     const htmlEl = document.documentElement;
@@ -1724,7 +1813,8 @@
     bindSafeImage(
       document.getElementById('pizzaLogoImg'),
       document.getElementById('pizzaLogoSlot'),
-      'img/hey-emily-pizza-logo.png'
+      'img/hey-emily-pizza-logo.png',
+      ['img/hey-emily-pizza-logo.jpg']
     );
 
     const venues = [
@@ -1746,14 +1836,14 @@
     ];
 
     let pizzaMenu = [
-      { name: 'SALAMI', uaName: '(Салямі)', size: 'Діаметр 30 см', desc: 'Томатна база, моцарела, салямі.', price: '290 ₴', photo: 'img/salami.jpg' },
-      { name: 'MARGHARITA', uaName: '(Маргарита)', size: 'Діаметр 30 см', desc: 'Томатна база, моцарела, базилік.', price: '240 ₴', photo: 'img/margherita.jpg' },
-      { name: 'CAPRICCIOSA', uaName: '(Капрічоза)', size: 'Діаметр 30 см', desc: 'Томатна база, моцарела, шинка, печериці, томати чері.', price: '300 ₴', photo: 'img/capricciosa.jpg' },
-      { name: '4 FORMAGGIO', uaName: '(4 Сири)', size: 'Діаметр 30 см', desc: 'Вершкова база, моцарела, горгонзола, дорблю, пармезан.', price: '310 ₴', photo: 'img/four-cheese.jpg' },
-      { name: 'PROSCIUTTO & FIG', uaName: '(Прошуто та Інжир)', size: 'Діаметр 30 см', desc: 'Томатна база, моцарела, прошуто, інжирний конфітюр, рукола.', price: '340 ₴', photo: 'img/prosciutto-fig.jpg' },
-      { name: 'MORTADELLA STRACCIATELLA', uaName: '(Мортаделла та Страчателла)', size: 'Діаметр 30 см', desc: 'Вершкова база, моцарела, мортаделла, страчателла, фісташка.', price: '340 ₴', photo: 'img/mortadella-stracciatella.jpg' },
-      { name: 'TRUFFLE MUSHROOM', uaName: '(Трюфельна з Грибами)', size: 'Діаметр 30 см', desc: 'Трюфельна база, моцарела, брі, печериці, пармезан.', price: '330 ₴', photo: 'img/truffle-mushroom.jpg' },
-      { name: 'BURATTA & CRUDO', uaName: '(Бурата та Крудо)', size: 'Діаметр 30 см', desc: 'Томатна база, моцарела, прошуто, чері, бурата, базилік.', price: '370 ₴', photo: 'img/burrata-crudo.jpg' }
+      { name: 'SALAMI', uaName: '(Салямі)', size: '30 см', desc: 'Томатна база, моцарела, салямі.', price: '290 ₴', photo: 'img/salami.jpg' },
+      { name: 'MARGHARITA', uaName: '(Маргарита)', size: '30 см', desc: 'Томатна база, моцарела, базилік.', price: '240 ₴', photo: 'img/margherita.jpg', fallbackPhotos: ['img/margharita.jpg'] },
+      { name: 'CAPRICCIOSA', uaName: '(Капрічоза)', size: '30 см', desc: 'Томатна база, моцарела, шинка, печериці, чері.', price: '300 ₴', photo: 'img/capricciosa.jpg' },
+      { name: '4 FORMAGGIO', uaName: '(4 Сири)', size: '30 см', desc: 'Вершкова база, моцарела, горгонзола, дорблю, пармезан.', price: '310 ₴', photo: 'img/four-cheese.jpg', fallbackPhotos: ['img/4-formaggio.jpg'] },
+      { name: 'PROSCIUTTO & FIG', uaName: '(Прошуто та Інжир)', size: '30 см', desc: 'Томатна база, моцарела, прошуто, інжир, рукола.', price: '340 ₴', photo: 'img/prosciutto-fig.jpg' },
+      { name: 'MORTADELLA STRACCIATELLA', uaName: '(Мортаделла та Страчателла)', size: '30 см', desc: 'Вершкова база, моцарела, мортаделла, страчателла, фісташка.', price: '340 ₴', photo: 'img/mortadella-stracciatella.jpg' },
+      { name: 'TRUFFLE MUSHROOM', uaName: '(Трюфельна з Грибами)', size: '30 см', desc: 'Трюфельна база, моцарела, брі, печериці, пармезан.', price: '330 ₴', photo: 'img/truffle-mushroom.jpg' },
+      { name: 'BURATTA & CRUDO', uaName: '(Бурата та Крудо)', size: '30 см', desc: 'Томатна база, моцарела, прошуто, чері, бурата, базилік.', price: '370 ₴', photo: 'img/burrata-crudo.jpg', fallbackPhotos: ['img/buratta-crudo.jpg'] }
     ];
 
     let menuItems = [
@@ -1764,65 +1854,384 @@
       { cat: 'coffee', name: 'Американо', desc: 'Кава • об’єм S', weight: 'S', price: '40 ₴' },
       { cat: 'coffee', name: 'Подвійний американо', desc: 'Кава • об’єм M', weight: 'M', price: '60 ₴' },
       { cat: 'coffee', name: 'Флет уайт', desc: 'Кава • об’єм S', weight: 'S', price: '70 ₴' },
-      { cat: 'coffee', name: 'Капучино', desc: 'Кава • розміри S | M | L', weight: 'S | M | L', price: '50 | 55 | 75 ₴' },
-      { cat: 'coffee', name: 'Лате', desc: 'Кава • розміри M | L | XL', weight: 'M | L | XL', price: '55 | 60 | 80 ₴' },
-      { cat: 'coffee', name: 'Раф', desc: 'Кава • розміри M | L | XL', weight: 'M | L | XL', price: '60 | 70 | 85 ₴' },
-      { cat: 'coffee', name: 'Мигдальне лате', desc: 'Кава на рослинному молоці • M | L | XL', weight: 'M | L | XL', price: '80 | 90 | 100 ₴' },
-      { cat: 'coffee', name: 'Кокосове лате', desc: 'Кава на рослинному молоці • M | L | XL', weight: 'M | L | XL', price: '80 | 90 | 100 ₴' },
-      { cat: 'coffee', name: 'Безлактозне лате', desc: 'Кава на рослинному молоці • M | L | XL', weight: 'M | L | XL', price: '80 | 90 | 100 ₴' },
-      { cat: 'coffee', name: 'Мигдальне капучино', desc: 'Кава на рослинному молоці • M | L | XL', weight: 'M | L | XL', price: '80 | 90 | 100 ₴' },
-      { cat: 'coffee', name: 'Кокосове капучино', desc: 'Кава на рослинному молоці • M | L | XL', weight: 'M | L | XL', price: '80 | 90 | 100 ₴' },
-      { cat: 'coffee', name: 'Безлактозне капучино', desc: 'Кава на рослинному молоці • M | L | XL', weight: 'M | L | XL', price: '80 | 90 | 100 ₴' },
+      { cat: 'coffee', name: 'Капучино', desc: 'Кава • S | M | L', weight: 'S | M | L', price: '50 | 55 | 75 ₴' },
+      { cat: 'coffee', name: 'Лате', desc: 'Кава • M | L | XL', weight: 'M | L | XL', price: '55 | 60 | 80 ₴' },
+      { cat: 'coffee', name: 'Раф', desc: 'Кава • M | L | XL', weight: 'M | L | XL', price: '60 | 70 | 85 ₴' },
+      { cat: 'coffee', name: 'Мигдальне лате', desc: 'Рослинне молоко • M | L | XL', weight: 'M | L | XL', price: '80 | 90 | 100 ₴' },
+      { cat: 'coffee', name: 'Кокосове лате', desc: 'Рослинне молоко • M | L | XL', weight: 'M | L | XL', price: '80 | 90 | 100 ₴' },
+      { cat: 'coffee', name: 'Безлактозне лате', desc: 'Безлактозне молоко • M | L | XL', weight: 'M | L | XL', price: '80 | 90 | 100 ₴' },
+      { cat: 'coffee', name: 'Мигдальне капучино', desc: 'Рослинне молоко • M | L | XL', weight: 'M | L | XL', price: '80 | 90 | 100 ₴' },
+      { cat: 'coffee', name: 'Кокосове капучино', desc: 'Рослинне молоко • M | L | XL', weight: 'M | L | XL', price: '80 | 90 | 100 ₴' },
+      { cat: 'coffee', name: 'Безлактозне капучино', desc: 'Безлактозне молоко • M | L | XL', weight: 'M | L | XL', price: '80 | 90 | 100 ₴' },
       { cat: 'coffee', name: 'Ваніла карамель лате', desc: 'Авторська кава • M | L | XL', weight: 'M | L | XL', price: '65 | 75 | 90 ₴' },
       { cat: 'coffee', name: 'Хатімокко', desc: 'Авторська кава • M | L | XL', weight: 'M | L | XL', price: '90 | 100 | 120 ₴' },
       { cat: 'coffee', name: 'Тропікано', desc: 'Авторська кава • M | L | XL', weight: 'M | L | XL', price: '60 | 65 | 85 ₴' },
-      { cat: 'coffee', name: 'Какао', desc: 'Не кава • M | L | XL', weight: 'M | L | XL', price: '55 | 65 | 75 ₴' },
-      { cat: 'coffee', name: 'Шоколад', desc: 'Не кава • M | L | XL', weight: 'M | L | XL', price: '65 | 75 | 95 ₴' },
-      { cat: 'coffee', name: 'Дитячий шейк', desc: 'Не кава • M | L | XL', weight: 'M | L | XL', price: '50 | 55 | 60 ₴' },
-      { cat: 'coffee', name: 'Матча з молоком', desc: 'Не кава • M | L | XL', weight: 'M | L | XL', price: '55 | 60 | 65 ₴' },
-      { cat: 'coffee', name: 'Матча без молока', desc: 'Не кава • M | L | XL', weight: 'M | L | XL', price: '50 | 55 | 60 ₴' },
-      { cat: 'coffee', name: 'Чай натуральний', desc: 'Не кава • M | L | XL', weight: 'M | L | XL', price: '70 | 80 | 100 ₴' },
-      { cat: 'coffee', name: 'Чай заварний', desc: 'Чорний, зелений, червоний, трав’яний • M | L | XL', weight: 'M | L | XL', price: '40 | 50 | 70 ₴' },
-      { cat: 'coffee', name: 'Добавка: Лимон', desc: 'До напоїв', weight: 'Добавка', price: '5 ₴' },
-      { cat: 'coffee', name: 'Добавка: Молоко', desc: 'До напоїв', weight: 'Добавка', price: '5 ₴' },
-      { cat: 'coffee', name: 'Добавка: Апельсин', desc: 'До напоїв', weight: 'Добавка', price: '10 ₴' },
-      { cat: 'coffee', name: 'Добавка: Сироп', desc: 'До напоїв', weight: 'Добавка', price: '10 ₴' },
-      { cat: 'coffee', name: 'Добавка: Маршмелоу', desc: 'До напоїв', weight: 'Добавка', price: '15 ₴' },
+      { cat: 'coffee', name: 'Какао', desc: 'Напій • M | L | XL', weight: 'M | L | XL', price: '55 | 65 | 75 ₴' },
+      { cat: 'coffee', name: 'Шоколад', desc: 'Напій • M | L | XL', weight: 'M | L | XL', price: '65 | 75 | 95 ₴' },
+      { cat: 'coffee', name: 'Дитячий шейк', desc: 'Напій • M | L | XL', weight: 'M | L | XL', price: '50 | 55 | 60 ₴' },
+      { cat: 'coffee', name: 'Матча з молоком', desc: 'Напій • M | L | XL', weight: 'M | L | XL', price: '55 | 60 | 65 ₴' },
+      { cat: 'coffee', name: 'Матча без молока', desc: 'Напій • M | L | XL', weight: 'M | L | XL', price: '50 | 55 | 60 ₴' },
+      { cat: 'coffee', name: 'Чай натуральний', desc: 'Напій • M | L | XL', weight: 'M | L | XL', price: '70 | 80 | 100 ₴' },
+      { cat: 'coffee', name: 'Чай заварний', desc: 'Чорний, зелений, червоний, трав’яний', weight: 'M | L | XL', price: '40 | 50 | 70 ₴' },
+      { cat: 'coffee', name: 'Добавка: Лимон', desc: 'До напою', weight: 'Добавка', price: '5 ₴' },
+      { cat: 'coffee', name: 'Добавка: Молоко', desc: 'До напою', weight: 'Добавка', price: '5 ₴' },
+      { cat: 'coffee', name: 'Добавка: Апельсин', desc: 'До напою', weight: 'Добавка', price: '10 ₴' },
+      { cat: 'coffee', name: 'Добавка: Сироп', desc: 'До напою', weight: 'Добавка', price: '10 ₴' },
+      { cat: 'coffee', name: 'Добавка: Маршмелоу', desc: 'До напою', weight: 'Добавка', price: '15 ₴' },
+
+      {
+        cat: 'desserts',
+        name: 'Макаронс',
+        aliases: ['макаронс', 'макарон'],
+        desc: 'Десерт MICHELLE.',
+        weight: '1 шт',
+        price: '75 ₴',
+        photo: 'img/dessert-macarons.jpg'
+      },
+      {
+        cat: 'desserts',
+        name: 'Трайфл «Червоний оксамит»',
+        aliases: ['трайфл червоний оксамит'],
+        desc: 'Десерт MICHELLE.',
+        weight: '1 порція',
+        price: '120 ₴',
+        photo: 'img/dessert-trifle-red-velvet.jpg'
+      },
+      {
+        cat: 'desserts',
+        name: 'Трайфл',
+        aliases: ['трайфл'],
+        desc: 'Десерт MICHELLE.',
+        weight: '1 порція',
+        price: '120 ₴',
+        photo: 'img/dessert-trifle.jpg'
+      },
+      {
+        cat: 'desserts',
+        name: 'Павлова',
+        aliases: ['павлова'],
+        desc: 'Десерт MICHELLE.',
+        weight: '1 порція',
+        price: '120 ₴',
+        photo: 'img/dessert-pavlova.jpg'
+      },
+      {
+        cat: 'desserts',
+        name: 'Панна кота',
+        aliases: ['панна кота', 'пана кота'],
+        desc: 'Десерт MICHELLE.',
+        weight: '1 порція',
+        price: '90 ₴',
+        photo: 'img/dessert-panna-cotta.jpg'
+      },
+      {
+        cat: 'desserts',
+        name: 'Чикусики',
+        aliases: ['чикусики'],
+        desc: 'Десерт MICHELLE.',
+        weight: '1 порція',
+        price: '190 ₴',
+        photo: 'img/dessert-chikysiki.jpg'
+      },
+      {
+        cat: 'desserts',
+        name: 'Попкорн',
+        aliases: ['попкорн'],
+        desc: 'Десерт MICHELLE.',
+        weight: '',
+        price: '',
+        photo: 'img/dessert-popcorn.jpg'
+      },
+      {
+        cat: 'desserts',
+        name: 'Турецький батончик',
+        aliases: ['турецький батончик'],
+        desc: 'Десерт MICHELLE.',
+        weight: '',
+        price: '',
+        photo: 'img/dessert-turkish-bar.jpg'
+      },
+      {
+        cat: 'desserts',
+        name: 'Еклер',
+        aliases: ['еклер'],
+        desc: 'Десерт MICHELLE.',
+        weight: '1 шт',
+        price: '80 ₴',
+        photo: 'img/dessert-eclair.jpg'
+      },
+      {
+        cat: 'desserts',
+        name: 'Банан',
+        aliases: ['банан'],
+        desc: 'Десерт MICHELLE.',
+        weight: '1 шт',
+        price: '180 ₴',
+        photo: 'img/dessert-banana.jpg'
+      },
+      {
+        cat: 'desserts',
+        name: 'Малина',
+        aliases: ['малина'],
+        desc: 'Десерт MICHELLE.',
+        weight: '1 шт',
+        price: '180 ₴',
+        photo: 'img/dessert-raspberry.jpg'
+      },
+      {
+        cat: 'desserts',
+        name: 'Пекан',
+        aliases: ['пекан'],
+        desc: 'Десерт MICHELLE.',
+        weight: '1 шт',
+        price: '180 ₴',
+        photo: 'img/dessert-pecan.jpg'
+      },
+      {
+        cat: 'desserts',
+        name: 'Полуниця',
+        aliases: ['полуниця'],
+        desc: 'Десерт MICHELLE.',
+        weight: '1 шт',
+        price: '180 ₴',
+        photo: 'img/dessert-strawberry.jpg'
+      },
+      {
+        cat: 'desserts',
+        name: 'Чорниця',
+        aliases: ['чорниця'],
+        desc: 'Десерт MICHELLE.',
+        weight: '1 шт',
+        price: '180 ₴',
+        photo: 'img/dessert-blueberry.jpg'
+      },
+      {
+        cat: 'desserts',
+        name: 'Вафельний торт',
+        aliases: ['вафельний торт'],
+        desc: 'Десерт MICHELLE.',
+        weight: '1 порція',
+        price: '80 ₴',
+        photo: 'img/dessert-wafer-cake.jpg'
+      },
+      {
+        cat: 'desserts',
+        name: 'Круасан шоколадний',
+        aliases: ['круасан шоколадний'],
+        desc: 'Десерт MICHELLE.',
+        weight: '1 шт',
+        price: '80 ₴',
+        photo: 'img/dessert-croissant-choco.jpg'
+      },
+      {
+        cat: 'desserts',
+        name: 'Круасан з згущенкою',
+        aliases: ['круасан з згущенкою', 'круасан зі згущенкою'],
+        desc: 'Десерт MICHELLE.',
+        weight: '1 шт',
+        price: '180 ₴',
+        photo: 'img/dessert-croissant-condensed.jpg'
+      },
+      {
+        cat: 'desserts',
+        name: 'Ескімо',
+        aliases: ['ескімо'],
+        desc: 'Десерт MICHELLE.',
+        weight: '1 шт',
+        price: '70 ₴',
+        photo: 'img/dessert-eskimo.jpg'
+      },
+      {
+        cat: 'desserts',
+        name: 'Ескімо міні',
+        aliases: ['ескімо міні'],
+        desc: 'Десерт MICHELLE.',
+        weight: '1 шт',
+        price: '50 ₴',
+        photo: 'img/dessert-eskimo-mini.jpg'
+      },
+      {
+        cat: 'desserts',
+        name: 'Червоний оксамит',
+        aliases: ['червоний оксамит'],
+        desc: 'Десерт MICHELLE.',
+        weight: '1 порція',
+        price: '140 ₴',
+        photo: 'img/dessert-red-velvet.jpg'
+      },
+      {
+        cat: 'desserts',
+        name: 'Горішок',
+        aliases: ['горішок', 'горішки'],
+        desc: 'Десерт MICHELLE.',
+        weight: '1 шт',
+        price: '27 ₴',
+        photo: 'img/dessert-gorishok.jpg'
+      },
+
       { cat: 'breakfast', name: 'Американські панкейки', desc: 'Сметана, сезонні ягоди, мед.', weight: '250 г', price: '160 ₴', photo: 'img/american-pancakes.jpg' },
-      { cat: 'breakfast', name: 'Бельгійська вафля Лосось', desc: 'Бельгійські вафлі, лосось, яйце пашот, гуакамоле, салат.', weight: '300 г', price: '180 ₴', photo: 'img/waffle-salmon.jpg' },
-      { cat: 'breakfast', name: 'Вівсянка з сезонними ягодами', desc: 'Вівсянка на безлактозному молоці з чіа, медом та сезонними ягодами.', weight: '300 г', price: '150 ₴', photo: 'img/oatmeal-berries.jpg' },
-      { cat: 'breakfast', name: 'Бельгійська вафля Згущенка - морозиво', desc: 'Бельгійські вафлі з морозивом та сезонними фруктами.', weight: '250 г', price: '150 ₴', photo: 'img/waffle-condensed-icecream.jpg' },
-      { cat: 'breakfast', name: 'Млинці з ягодами', desc: 'Заправка на вибір: згущене молоко, сметана, джем.', weight: '', price: '160 ₴', photo: 'img/crepes-berries.jpg' },
-      { cat: 'breakfast', name: 'Сирники ванільні', desc: 'Ванільні сирники з сезонними ягодами. Подача: з заварним кремом або сметаною.', weight: '285 г', price: '170 ₴' },
-      { cat: 'breakfast', name: 'Сирники макові', desc: 'Сирники макові з сезонними ягодами. Подача: з заварним кремом або сметаною.', weight: '285 г', price: '180 ₴', photo: 'img/syrnyky-poppy.jpg' },
-      { cat: 'breakfast', name: 'Брускета тартар', desc: 'Брускета, бекон, яйце пашот, соус тартар, черрі.', weight: '275 г', price: '180 ₴', photo: 'img/bruschetta-tartar.jpg' },
-      { cat: 'burgers', name: 'Чізбургер Bif', desc: 'Булочка бріош, яловича котлета, бургерний соус, листя салату, томат. Подача: фрі, соус кетчуп.', weight: '300 г', price: '230 ₴', photo: 'img/cheeseburger-bif.jpg' },
-      { cat: 'burgers', name: 'Чізбургер Chicken', desc: 'Булочка бріош, chicken котлета, бургерний соус, листя салату, томат. Подача: фрі, соус кетчуп.', weight: '300 г', price: '220 ₴' },
-      { cat: 'burgers', name: 'Chicken бургер', desc: 'Булочка бріош, куряча котлета, вершковий соус з кукурудзою, огірок, томат черрі. Подача: фрі, соус кетчуп.', weight: '350 г', price: '270 ₴', photo: 'img/chicken-burger.jpg' },
-      { cat: 'burgers', name: 'Beaf - бургер', desc: 'Булочка бріош, яловича котлета, сир камамбер, синя цибуля, соус смородиновий, овочі. Подача: фрі, соус кетчуп.', weight: '350 г', price: '290 ₴', photo: 'img/beaf-burger.jpg' },
-      { cat: 'burgers', name: 'Chicken Avo Brioche', desc: 'Булочка бріош, куряче філе (грудка), авокадо, соус айолі, листя салату, томат. Подача: фрі, соус кетчуп.', weight: '300 г', price: '270 ₴', photo: 'img/chicken-avo-brioche.jpg' },
-      { cat: 'burgers', name: 'Fish бургер', desc: 'Булочка бріош, філе лосося, соус тартар, листя салату, огірок свіжий, цибуля Марс. Подача: фрі, соус дорблю.', weight: '300 г', price: '320 ₴', photo: 'img/fish-burger.jpg' },
-      { cat: 'croissants', name: 'Мисливський BBQ', desc: 'Листя салату, мисливські сосиски на грилі, томатна сальса з кетчупом гриль, сир чедр.', weight: '', price: '210 ₴', photo: 'img/croissant-bbq.jpg' },
-      { cat: 'croissants', name: 'Грильове курча', desc: 'Мариновані томати, курка смажена на грилі, синя цибуля, листя салату, лимонно-гірчичний соус.', weight: '', price: '210 ₴', photo: 'img/croissant-grilled-chicken.jpg' },
-      { cat: 'croissants', name: 'Атмосферний лосось', desc: 'Лосось, листя салату, яєчний крамбл, соус тартар.', weight: '', price: '220 ₴', photo: 'img/croissant-salmon.jpg' },
-      { cat: 'croissants', name: 'Капрійський', desc: 'Капрезе (веганський), соус песто з петрушкою, помідор, моцарелла, рукола.', weight: '', price: '180 ₴', photo: 'img/croissant-caprese.jpg' },
-      { cat: 'croissants', name: 'Болгарський вепр', desc: 'Бекон, печений болгарський перець, фета, рукола, часникова заправка.', weight: '', price: '200 ₴', photo: 'img/croissant-bulgarian-boar.jpg' },
-      { cat: 'pasta', name: 'Паста Carbonaro', desc: 'Паста spaghetti, яйце, пармезан, бекон.', weight: '330 г', price: '200 ₴', photo: 'img/pasta-carbonaro.jpg' },
-      { cat: 'pasta', name: 'Паста Rosso Mare', desc: 'Паста Tagliatelle, томатний соус, смажена креветка, зерно, черрі.', weight: '330 г', price: '225 ₴', photo: 'img/pasta-rosso-mare.jpg' },
-      { cat: 'pasta', name: 'Паста Nordic Cream', desc: 'Паста Tagliatelle, вершковий соус, чері, лосось.', weight: '330 г', price: '220 ₴', photo: 'img/pasta-nordic-cream.jpg' },
-      { cat: 'pasta', name: 'Паста Manzo & Pancetta', desc: 'Паста Пенне, яловичий фарш, бекон, пармезан, чері.', weight: '330 г', price: '230 ₴', photo: 'img/pasta-manzo-pancetta.jpg' },
+      { cat: 'breakfast', name: 'Бельгійська вафля Лосось', desc: 'Бельгійська вафля, лосось, яйце пашот, гуакамоле, салат.', weight: '300 г', price: '180 ₴', photo: 'img/waffle-salmon.jpg' },
+      { cat: 'breakfast', name: 'Вівсянка з сезонними ягодами', desc: 'Безлактозне молоко, чіа, мед, сезонні ягоди.', weight: '300 г', price: '150 ₴', photo: 'img/oatmeal-berries.jpg' },
+      { cat: 'breakfast', name: 'Бельгійська вафля Згущенка - морозиво', desc: 'Бельгійська вафля, морозиво, сезонні фрукти.', weight: '250 г', price: '150 ₴', photo: 'img/waffle-condensed-icecream.jpg' },
+      { cat: 'breakfast', name: 'Млинці з ягодами', desc: 'Згущене молоко, сметана або джем на вибір.', weight: '', price: '160 ₴', photo: 'img/crepes-berries.jpg' },
+      { cat: 'breakfast', name: 'Сирники ванільні', desc: 'Сезонні ягоди; заварний крем або сметана.', weight: '285 г', price: '170 ₴' },
+      { cat: 'breakfast', name: 'Сирники макові', desc: 'Сезонні ягоди; заварний крем або сметана.', weight: '285 г', price: '180 ₴', photo: 'img/syrnyky-poppy.jpg' },
+      { cat: 'breakfast', name: 'Брускета тартар', desc: 'Брускета, бекон, яйце пашот, соус тартар, чері.', weight: '275 г', price: '180 ₴', photo: 'img/bruschetta-tartar.jpg' },
+
+      {
+        cat: 'burgers',
+        name: 'Чізбургер Big',
+        aliases: ['чізбургер bif', 'чізбургер big'],
+        desc: 'Бріош, яловича котлета, бургерний соус, салат, томат; фрі та кетчуп.',
+        weight: '300 г',
+        price: '230 ₴',
+        photo: 'img/cheeseburger-bif.jpg',
+        fallbackPhotos: ['img/cheeseburger-big.jpg']
+      },
+      {
+        cat: 'burgers',
+        name: 'Чізбургер Chicken',
+        aliases: ['чізбургер chicken'],
+        desc: 'Бріош, куряча котлета, бургерний соус, салат, томат; фрі та кетчуп.',
+        weight: '300 г',
+        price: '220 ₴'
+      },
+      {
+        cat: 'burgers',
+        name: 'Chicken Бургер',
+        aliases: ['chicken бургер'],
+        desc: 'Бріош, куряча котлета, вершково-кукурудзяний соус, огірок, чері; фрі та кетчуп.',
+        weight: '350 г',
+        price: '270 ₴',
+        photo: 'img/chicken-burger.jpg'
+      },
+      {
+        cat: 'burgers',
+        name: 'Beef-Бургер',
+        aliases: ['beaf бургер', 'beef бургер'],
+        desc: 'Бріош, яловича котлета, камамбер, синя цибуля, смородиновий соус, овочі; фрі та кетчуп.',
+        weight: '350 г',
+        price: '290 ₴',
+        photo: 'img/beaf-burger.jpg',
+        fallbackPhotos: ['img/beef-burger.jpg']
+      },
+      {
+        cat: 'burgers',
+        name: 'Chicken Avo Brioche',
+        aliases: ['chicken avo brioche'],
+        desc: 'Бріош, куряче філе, авокадо, соус айолі, салат, томат; фрі та кетчуп.',
+        weight: '300 г',
+        price: '270 ₴',
+        photo: 'img/chicken-avo-brioche.jpg'
+      },
+      {
+        cat: 'burgers',
+        name: 'Fish Бургер',
+        aliases: ['fish бургер'],
+        desc: 'Бріош, філе лосося, соус тартар, салат, огірок, цибуля Марс; фрі та соус дорблю.',
+        weight: '300 г',
+        price: '320 ₴',
+        photo: 'img/fish-burger.jpg'
+      },
+
+      {
+        cat: 'croissants',
+        name: 'Мисливський BBQ',
+        aliases: ['мисливський bbq'],
+        desc: 'Салат, мисливські сосиски гриль, томатна сальса, чедр.',
+        weight: '',
+        price: '210 ₴',
+        photo: 'img/croissant-bbq.jpg'
+      },
+      {
+        cat: 'croissants',
+        name: 'Грильове курча',
+        aliases: ['грильове курча'],
+        desc: 'Мариновані томати, курка гриль, синя цибуля, салат, лимонно-гірчичний соус.',
+        weight: '',
+        price: '210 ₴',
+        photo: 'img/croissant-grilled-chicken.jpg'
+      },
+      {
+        cat: 'croissants',
+        name: 'Атмосферний лосось',
+        aliases: ['атмосферний лосось'],
+        desc: 'Лосось, салат, яєчний крамбл, соус тартар.',
+        weight: '',
+        price: '220 ₴',
+        photo: 'img/croissant-salmon.jpg'
+      },
+      {
+        cat: 'croissants',
+        name: 'Карійський',
+        aliases: ['карійський', 'капрійський'],
+        desc: 'Капрезе, петрушковий песто, томат, моцарела, рукола.',
+        weight: '',
+        price: '180 ₴',
+        photo: 'img/croissant-caprese.jpg',
+        fallbackPhotos: ['img/croissant-kariyskiy.jpg']
+      },
+      {
+        cat: 'croissants',
+        name: 'Болгарський Vepro',
+        aliases: ['болгарський vepro', 'болгарський вепр'],
+        desc: 'Бекон, печений болгарський перець, фета, рукола, часникова заправка.',
+        weight: '',
+        price: '200 ₴',
+        photo: 'img/croissant-bulgarian-boar.jpg'
+      },
+
+      {
+        cat: 'pasta',
+        name: 'Паста Carbonara',
+        aliases: ['паста carbonara', 'паста carbonaro', 'паста карбонара'],
+        desc: 'Спагеті, яйце, пармезан, бекон.',
+        weight: '330 г',
+        price: '200 ₴',
+        photo: 'img/pasta-carbonaro.jpg',
+        fallbackPhotos: ['img/pasta-carbonara.jpg']
+      },
+      {
+        cat: 'pasta',
+        name: 'Паста Rosso Mare',
+        aliases: ['паста rosso mare'],
+        desc: 'Тальятеле, томатний соус, смажена креветка, чері.',
+        weight: '330 г',
+        price: '225 ₴',
+        photo: 'img/pasta-rosso-mare.jpg'
+      },
+      {
+        cat: 'pasta',
+        name: 'Паста Nordic Cream',
+        aliases: ['паста nordic cream'],
+        desc: 'Тальятеле, вершковий соус, чері, лосось.',
+        weight: '330 г',
+        price: '220 ₴',
+        photo: 'img/pasta-nordic-cream.jpg'
+      },
+      {
+        cat: 'pasta',
+        name: 'Паста Manzo & Pancetta',
+        aliases: ['паста manzo pancetta'],
+        desc: 'Пенне, яловичий фарш, бекон, пармезан, чері.',
+        weight: '330 г',
+        price: '230 ₴',
+        photo: 'img/pasta-manzo-pancetta.jpg'
+      },
+
       { cat: 'salads', name: 'Салат Lagoon Salad', desc: 'Мікс салату, креветка, манго, гірчично-медова заправка.', weight: '300 г', price: '260 ₴', photo: 'img/salad-lagoon.jpg' },
-      { cat: 'salads', name: 'Салат Цезар Classic', desc: 'Ромен, пармезан, перепелині яйця, чері, курка гриль, крутони, заправка цезар.', weight: '300 г', price: '260 ₴', photo: 'img/salad-caesar-classic.jpg' },
-      { cat: 'salads', name: 'Салат Fire Mix', desc: 'Мікс салату, курячі стріпси, пармезан, бейбі кукурудза, авторський соус, томат черрі.', weight: '310 г', price: '220 ₴', photo: 'img/salad-fire-mix.jpg' },
-      { cat: 'salads', name: 'Салат Груша Dorblu', desc: 'Мікс салату, хамон, сир дорблю, карамелізована груша, горіхи грецькі, гірчично-медовий соус.', weight: '300 г', price: '255 ₴', photo: 'img/salad-pear-dorblu.jpg' },
-      { cat: 'salads', name: 'Салат Mare Fresco', desc: 'Мікс салату, креветка темпура, томат черрі, огірок, авторський соус.', weight: '270 г', price: '270 ₴', photo: 'img/salad-mare-fresco.jpg' },
-      { cat: 'snacks', name: 'Нагетси', desc: 'Хрусткі курячі нагетси (6 шт або 9 шт).', weight: '6 шт | 9 шт', price: '130 | 175 ₴' },
-      { cat: 'snacks', name: 'Стріпси', desc: 'Соковиті курячі стріпси (6 шт або 9 шт).', weight: '6 шт | 9 шт', price: '150 | 180 ₴' },
-      { cat: 'snacks', name: 'Сирні палички', desc: 'Сирні палички у хрусткій паніровці.', weight: '9 шт', price: '180 ₴' },
-      { cat: 'snacks', name: 'Крильця', desc: 'Курячі крильця.', weight: '5 шт', price: '150 ₴' },
-      { cat: 'snacks', name: 'Картопля фрі', desc: 'Картопля фрі порції M або L.', weight: 'M | L', price: '80 | 130 ₴' },
-      { cat: 'snacks', name: 'Корн дог', desc: 'Корн дог.', weight: '', price: '180 ₴' },
-      { cat: 'snacks', name: 'Креветка темпура', desc: 'Креветка темпура.', weight: '5 шт', price: '220 ₴' },
+      { cat: 'salads', name: 'Салат Цезар Classic', desc: 'Ромен, пармезан, перепелині яйця, чері, курка гриль, крутони.', weight: '300 г', price: '260 ₴', photo: 'img/salad-caesar-classic.jpg' },
+      { cat: 'salads', name: 'Салат Fire Mix', desc: 'Мікс салату, курячі стріпси, пармезан, бейбі кукурудза, чері.', weight: '310 г', price: '220 ₴', photo: 'img/salad-fire-mix.jpg' },
+      { cat: 'salads', name: 'Салат Груша Dorblu', desc: 'Мікс салату, хамон, дорблю, карамелізована груша, волоські горіхи.', weight: '300 г', price: '255 ₴', photo: 'img/salad-pear-dorblu.jpg' },
+      { cat: 'salads', name: 'Салат Mare Fresco', desc: 'Мікс салату, креветка темпура, чері, огірок, авторський соус.', weight: '270 г', price: '270 ₴', photo: 'img/salad-mare-fresco.jpg' },
+
+      { cat: 'snacks', name: 'Нагетси', desc: 'Хрусткі курячі нагетси (6 або 9 шт).', weight: '6 шт | 9 шт', price: '130 | 175 ₴' },
+      { cat: 'snacks', name: 'Стріпси', desc: 'Соковиті курячі стріпси (6 або 9 шт).', weight: '6 шт | 9 шт', price: '150 | 180 ₴' },
+      { cat: 'snacks', name: 'Сирні палички', desc: 'Сирні палички в паніровці (9 шт).', weight: '9 шт', price: '180 ₴' },
+      { cat: 'snacks', name: 'Крильця', desc: 'Курячі крильця (5 шт).', weight: '5 шт', price: '150 ₴' },
+      { cat: 'snacks', name: 'Картопля фрі', desc: 'Порція M або L.', weight: 'M | L', price: '80 | 130 ₴' },
+      { cat: 'snacks', name: 'Корн дог', desc: 'Хрусткий корн дог.', weight: '', price: '180 ₴' },
+      { cat: 'snacks', name: 'Креветка темпура', desc: 'Креветка темпура (5 шт).', weight: '5 шт', price: '220 ₴' },
       { cat: 'snacks', name: 'Соус Кетчуп', desc: 'Соус до страв.', weight: '1 порція', price: '20 ₴' },
       { cat: 'snacks', name: 'Соус Сирний', desc: 'Соус до страв.', weight: '1 порція', price: '20 ₴' },
       { cat: 'snacks', name: 'Соус Барбекю', desc: 'Соус до страв.', weight: '1 порція', price: '20 ₴' },
@@ -1831,7 +2240,28 @@
       { cat: 'snacks', name: 'Соус Часниковий', desc: 'Соус до страв.', weight: '1 порція', price: '20 ₴' }
     ];
 
-    const defaultDishMeta = new Map(menuItems.map(item => [item.name.toLowerCase(), item]));
+    const defaultDishMeta = new Map();
+    menuItems.forEach(item => {
+      defaultDishMeta.set(normalizeDishKey(item.name), item);
+      if (Array.isArray(item.aliases)) {
+        item.aliases.forEach(alias => {
+          defaultDishMeta.set(normalizeDishKey(alias), item);
+        });
+      }
+    });
+
+    function findFallbackDish(rawTitle) {
+      const key = normalizeDishKey(rawTitle);
+      if (!key) return null;
+      if (defaultDishMeta.has(key)) return defaultDishMeta.get(key);
+
+      for (const [metaKey, metaItem] of defaultDishMeta.entries()) {
+        if (metaKey.length >= 5 && (key.includes(metaKey) || metaKey.includes(key))) {
+          return metaItem;
+        }
+      }
+      return null;
+    }
 
     function parseCsvRows(csvText) {
       const rows = [];
@@ -1889,13 +2319,15 @@
 
       const defaultPizzaMeta = {
         'SALAMI': { uaName: '(Салямі)', desc: 'Томатна база, моцарела, салямі.', photo: 'img/salami.jpg' },
-        'MARGHARITA': { uaName: '(Маргарита)', desc: 'Томатна база, моцарела, базилік.', photo: 'img/margherita.jpg' },
-        'CAPRICCIOSA': { uaName: '(Капрічоза)', desc: 'Томатна база, моцарела, шинка, печериці, томати чері.', photo: 'img/capricciosa.jpg' },
-        '4 FORMAGGIO': { uaName: '(4 Сири)', desc: 'Вершкова база, моцарела, горгонзола, дорблю, пармезан.', photo: 'img/four-cheese.jpg' },
-        'PROSCIUTTO & FIG': { uaName: '(Прошуто та Інжир)', desc: 'Томатна база, моцарела, прошуто, інжирний конфітюр, рукола.', photo: 'img/prosciutto-fig.jpg' },
+        'MARGHARITA': { uaName: '(Маргарита)', desc: 'Томатна база, моцарела, базилік.', photo: 'img/margherita.jpg', fallbackPhotos: ['img/margharita.jpg'] },
+        'MARGHERITA': { uaName: '(Маргарита)', desc: 'Томатна база, моцарела, базилік.', photo: 'img/margherita.jpg', fallbackPhotos: ['img/margharita.jpg'] },
+        'CAPRICCIOSA': { uaName: '(Капрічоза)', desc: 'Томатна база, моцарела, шинка, печериці, чері.', photo: 'img/capricciosa.jpg' },
+        '4 FORMAGGIO': { uaName: '(4 Сири)', desc: 'Вершкова база, моцарела, горгонзола, дорблю, пармезан.', photo: 'img/four-cheese.jpg', fallbackPhotos: ['img/4-formaggio.jpg'] },
+        'PROSCIUTTO & FIG': { uaName: '(Прошуто та Інжир)', desc: 'Томатна база, моцарела, прошуто, інжир, рукола.', photo: 'img/prosciutto-fig.jpg' },
         'MORTADELLA STRACCIATELLA': { uaName: '(Мортаделла та Страчателла)', desc: 'Вершкова база, моцарела, мортаделла, страчателла, фісташка.', photo: 'img/mortadella-stracciatella.jpg' },
         'TRUFFLE MUSHROOM': { uaName: '(Трюфельна з Грибами)', desc: 'Трюфельна база, моцарела, брі, печериці, пармезан.', photo: 'img/truffle-mushroom.jpg' },
-        'BURATTA & CRUDO': { uaName: '(Бурата та Крудо)', desc: 'Томатна база, моцарела, прошуто, чері, бурата, базилік.', photo: 'img/burrata-crudo.jpg' }
+        'BURATTA & CRUDO': { uaName: '(Бурата та Крудо)', desc: 'Томатна база, моцарела, прошуто, чері, бурата, базилік.', photo: 'img/burrata-crudo.jpg', fallbackPhotos: ['img/buratta-crudo.jpg'] },
+        'BURRATA & CRUDO': { uaName: '(Бурата та Крудо)', desc: 'Томатна база, моцарела, прошуто, чері, бурата, базилік.', photo: 'img/burrata-crudo.jpg', fallbackPhotos: ['img/buratta-crudo.jpg'] }
       };
 
       const loadedPizza = [];
@@ -1927,17 +2359,19 @@
             size: size ? (size.includes('30') ? `Діаметр ${size}` : size) : 'Діаметр 30 см',
             desc: meta.desc || '',
             price,
-            photo: meta.photo || ''
+            photo: meta.photo || '',
+            fallbackPhotos: meta.fallbackPhotos || []
           });
         } else {
-          const fallbackDish = defaultDishMeta.get(rawTitle.toLowerCase());
+          const fallbackDish = findFallbackDish(rawTitle);
           loadedItems.push({
             cat: section,
             name: rawTitle,
             desc: fallbackDish ? fallbackDish.desc : size,
             weight: size || (fallbackDish ? fallbackDish.weight : ''),
             price,
-            photo: fallbackDish ? (fallbackDish.photo || '') : ''
+            photo: fallbackDish ? (fallbackDish.photo || '') : '',
+            fallbackPhotos: fallbackDish ? (fallbackDish.fallbackPhotos || []) : []
           });
         }
       }
@@ -1977,6 +2411,14 @@
     const cartItemsContainer = document.getElementById('cartItemsContainer');
     const cartTotalPrice = document.getElementById('cartTotalPrice');
     const cartStatusBox = document.getElementById('cartStatusBox');
+    const orderTimingSelect = document.getElementById('orderTimingSelect');
+    const scheduledTimeGroup = document.getElementById('scheduledTimeGroup');
+    const scheduledTimeInput = document.getElementById('scheduledTimeInput');
+
+    orderTimingSelect.addEventListener('change', () => {
+      const isScheduled = orderTimingSelect.value.includes('конкретний час');
+      scheduledTimeGroup.style.display = isScheduled ? 'flex' : 'none';
+    });
 
     function saveCart() {
       try {
@@ -2016,7 +2458,7 @@
 
     function addToCart(id, title, variantLabel, unitPrice) {
       const priceNum = Number(unitPrice) || 0;
-      if (!title || priceNum <= 0) return;
+      if (!title || priceNum < 0) return;
 
       const key = `${title}__${variantLabel || ''}`;
       const existing = cart.find(item => item.key === key);
@@ -2059,7 +2501,7 @@
       if (!cart.length) {
         cartItemsContainer.innerHTML = `
           <div class="cart-empty">
-            Кошик порожній.<br />Оберіть каву, піцу або страву в меню.
+            Кошик порожній.<br />Оберіть каву, десерт, піцу або страву в меню.
           </div>
         `;
         return;
@@ -2071,13 +2513,13 @@
             <div class="cart-item-row">
               <div class="cart-item-info">
                 <div class="cart-item-title">${escapeHtml(item.title)}</div>
-                <div class="cart-item-meta">${item.variant ? `${escapeHtml(item.variant)} • ` : ''}${item.price} ₴</div>
+                <div class="cart-item-meta">${item.variant ? `${escapeHtml(item.variant)} • ` : ''}${item.price > 0 ? `${item.price} ₴` : 'ціна уточнюється'}</div>
               </div>
               <div class="cart-item-controls">
                 <button type="button" class="qty-btn" data-qty-idx="${idx}" data-delta="-1" aria-label="Зменшити">−</button>
                 <span class="qty-val">${item.qty}</span>
                 <button type="button" class="qty-btn" data-qty-idx="${idx}" data-delta="1" aria-label="Збільшити">+</button>
-                <span class="cart-item-sum">${item.price * item.qty} ₴</span>
+                <span class="cart-item-sum">${item.price > 0 ? `${item.price * item.qty} ₴` : '—'}</span>
               </div>
             </div>
           `).join('')}
@@ -2095,6 +2537,15 @@
 
     function buildOrderSummaryText() {
       const orderType = document.getElementById('orderTypeSelect').value;
+      const timingMode = orderTimingSelect.value;
+      const scheduledTime = scheduledTimeInput.value.trim();
+      const timingLine = timingMode.includes('конкретний час') && scheduledTime
+        ? `На ${scheduledTime} (передзамовлення)`
+        : timingMode;
+
+      const paymentRadio = document.querySelector('input[name="paymentMethod"]:checked');
+      const paymentMethod = paymentRadio ? paymentRadio.value : 'Карткою';
+
       const name = document.getElementById('customerNameInput').value.trim();
       const phone = document.getElementById('customerPhoneInput').value.trim();
       const address = document.getElementById('customerAddressInput').value.trim();
@@ -2103,6 +2554,8 @@
       const lines = [
         '🍽 НОВЕ ЗАМОВЛЕННЯ • MICHELLE / hey Emily pizza',
         `📍 Отримання: ${orderType}`,
+        `⏰ Час: ${timingLine}`,
+        `💳 Оплата: ${paymentMethod}`,
         name ? `👤 Клієнт: ${name}` : null,
         `📞 Телефон: ${phone || 'не вказано'}`,
         address ? `📝 Адреса / коментар: ${address}` : null,
@@ -2110,7 +2563,8 @@
         '📋 Позиції:',
         ...cart.map((i, idx) => {
           const opt = i.variant ? ` (${i.variant})` : '';
-          return `${idx + 1}. ${i.title}${opt} — ${i.qty} шт × ${i.price} ₴ = ${i.qty * i.price} ₴`;
+          const priceStr = i.price > 0 ? `${i.price} ₴ = ${i.qty * i.price} ₴` : 'ціна уточнюється';
+          return `${idx + 1}. ${i.title}${opt} — ${i.qty} шт × ${priceStr}`;
         }),
         '',
         `💰 Разом: ${totalSum} ₴`
@@ -2192,11 +2646,11 @@
           } catch (_) {}
           setCartStatus(
             'info',
-            'Замовлення сформовано та скопійовано. Telegram-бот ще не підключено (заповніть TELEGRAM_CONFIG у коді, коли створите бота).'
+            'Замовлення сформовано та скопійовано. Перевірте налаштування TELEGRAM_CONFIG.'
           );
         }
       } catch (_) {
-        setCartStatus('error', 'Не вдалося надіслати в Telegram. Перевірте токен/chat_id або скопіюйте замовлення.');
+        setCartStatus('error', 'Не вдалося надіслати в Telegram. Перевірте інтернет або скопіюйте замовлення.');
       } finally {
         submitBtn.disabled = false;
       }
@@ -2279,7 +2733,7 @@
       filteredPizza.forEach((p, i) => {
         const slotEl = pizzaCardsGrid.querySelector(`[data-pizza-slot="${i}"]`);
         const imgEl = slotEl ? slotEl.querySelector('img') : null;
-        bindSafeImage(imgEl, slotEl, p.photo);
+        bindSafeImage(imgEl, slotEl, p.photo, p.fallbackPhotos || []);
       });
 
       pizzaCardsGrid.querySelectorAll('.add-pizza-btn').forEach(btn => {
@@ -2321,6 +2775,7 @@
         const validPhoto = safeImagePath(item.photo);
         const safePath = escapeHtml(validPhoto);
         const variants = parsePriceVariants(item.price, item.weight);
+        const priceHtml = item.price ? `<div class="dish-price">${escapeHtml(item.price)}</div>` : '';
 
         const thumbHtml = validPhoto ? `
           <div class="dish-thumb" data-dish-slot="${i}">
@@ -2353,7 +2808,7 @@
                   ${item.weight ? `<span class="dish-weight">${escapeHtml(item.weight)}</span>` : ''}
                 </div>
               </div>
-              <div class="dish-price">${escapeHtml(item.price)}</div>
+              ${priceHtml}
             </div>
 
             <div class="dish-actions">
@@ -2372,7 +2827,7 @@
         if (item.photo) {
           const slotEl = menuGrid.querySelector(`[data-dish-slot="${i}"]`);
           const imgEl = slotEl ? slotEl.querySelector('img') : null;
-          bindSafeImage(imgEl, slotEl, item.photo);
+          bindSafeImage(imgEl, slotEl, item.photo, item.fallbackPhotos || []);
         }
 
         const addBtn = menuGrid.querySelector(`[data-dish-add="${i}"]`);
