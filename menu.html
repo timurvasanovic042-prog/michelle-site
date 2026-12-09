@@ -1144,6 +1144,29 @@
       color: var(--text-muted);
     }
 
+    .delivery-note-box {
+      background: var(--bg-main);
+      border: 1px solid var(--border-strong);
+      border-left: 3px solid var(--accent);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.81rem;
+      line-height: 1.45;
+      color: var(--text-muted);
+    }
+
+    .delivery-note-title {
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 2px;
+    }
+
+    .delivery-note-limit {
+      color: var(--accent);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
     .cart-input,
     .cart-select,
     .cart-textarea {
@@ -1590,6 +1613,11 @@
           <option value="Доставка на пл. Соборну">Доставка на пл. Соборну</option>
           <option value="Самовивіз (MICHELLE на Парковій, 3а)">Самовивіз (MICHELLE на Парковій, 3а)</option>
         </select>
+        <div class="delivery-note-box">
+          <div class="delivery-note-title">🚗 ДОСТАВКА</div>
+          <div>Здійснюємо доставку замовлень по місту Малин.</div>
+          <div class="delivery-note-limit">За межі міста доставки немає</div>
+        </div>
       </div>
 
       <div class="cart-form-row">
@@ -2554,6 +2582,7 @@
       const lines = [
         '🍽 НОВЕ ЗАМОВЛЕННЯ • MICHELLE / hey Emily pizza',
         `📍 Отримання: ${orderType}`,
+        `🚗 Доставка: лише по м. Малин (за межі міста доставки немає)`,
         `⏰ Час: ${timingLine}`,
         `💳 Оплата: ${paymentMethod}`,
         name ? `👤 Клієнт: ${name}` : null,
